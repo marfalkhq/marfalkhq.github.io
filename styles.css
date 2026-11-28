@@ -314,3 +314,10 @@ html[dir="rtl"] .mini-arrow{transform:scaleX(-1)}
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none}
 }
+
+/* samples + linked work cards */
+a.work-card{text-decoration:none;color:inherit;display:block}
+a.work-card:hover{border-color:rgba(167,139,250,.55)}
+.work-link{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:var(--cyan,#67e8f9);letter-spacing:.02em}
+.extras-card{margin-top:22px}
+.extras-card p{margin-bottom:0;color:var(--muted,#a7aec9)}

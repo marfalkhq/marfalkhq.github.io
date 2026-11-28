@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Delivery price calculator - sample</title><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;color:#0b1232;background:#fafafc;line-height:1.55}.w{max-width:760px;margin:auto;padding:20px}h1,h2{line-height:1.2}.tag{display:inline-block;font-size:12px;background:#0b1232;color:#fff;padding:3px 10px;border-radius:99px}.btn{background:#0b1232;color:#fff;border:0;border-radius:10px;padding:11px 18px;font-size:15px;cursor:pointer}.btn.s{background:#fff;color:#0b1232;border:1px solid #cfd3e3}.card{background:#fff;border:1px solid #e3e5ef;border-radius:14px;padding:18px;margin:14px 0}input,select,textarea{width:100%;padding:10px;border:1px solid #cfd3e3;border-radius:8px;font-size:15px;margin:4px 0 12px}footer{color:#666;font-size:13px;padding:24px 0}
+#r{font-size:28px;font-weight:700}</style></head><body><div class="w"><span class="tag">Sample project by Marfalk</span><h1>Delivery price calculator</h1><p>A small web app for an invented courier. Prices are made up.</p>
+<div class="card"><label>Zone<select id="z"><option value="30">Inside Cairo (30 EGP)</option><option value="45">Giza (45 EGP)</option><option value="70">Outside (70 EGP)</option></select></label>
+<label>Weight (kg)<input id="w" type="number" min="0" step="0.5" value="1"></label>
+<label><input id="x" type="checkbox" style="width:auto"> Express (same day, +40 EGP)</label>
+<p>Estimated price: <span id="r"></span></p><small>Rule: zone price + 5 EGP per kg above 2 kg + express fee.</small></div>
+<footer>Sample project by Marfalk. Rates are invented.</footer></div>
+<script>
+function c(){const z=+document.getElementById('z').value,w=Math.max(0,+document.getElementById('w').value||0),x=document.getElementById('x').checked;const p=z+Math.ceil(Math.max(0,w-2))*5+(x?40:0);document.getElementById('r').textContent=p+' EGP'}
+document.querySelectorAll('input,select').forEach(e=>e.oninput=c);c();
+</script></body></html>
