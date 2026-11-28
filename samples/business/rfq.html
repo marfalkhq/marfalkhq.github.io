@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>طلب عرض سعر | نموذج من مارفالك</title>
+<meta name="description" content="نموذج طلب عرض سعر مع قائمة منتجات وحساب تقديري. بيانات مختلقة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css"><link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="rfq">
+
+<header class="top">
+  <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#22d3ee" stroke-width="3"/><path d="M12 24 L20 10 L28 24 Z" fill="#8b5cf6"/></svg><span class="brand-name" id="brandName">دلتا للتغليف</span></a>
+  <nav class="top-nav mp">
+    <a href="index.html" data-i18n="nHome" class="">الرئيسية</a>
+    <a href="catalog.html" data-i18n="nCat" class="">الكتالوج</a>
+    <a href="rfq.html" class="on"><span data-i18n="nRfq">طلب عرض سعر</span> <i class="badge" id="rfqCount">0</i></a>
+    <a href="about.html" data-i18n="nAbout" class="">عن الشركة</a>
+    <span class="demo-badge" data-i18n="demoBadge">نموذج تجريبي</span>
+    <button class="lang-btn" id="langBtn" type="button">EN</button>
+    <a class="home-link" href="../../" data-i18n="byMarfalk">من مارفالك ↗</a>
+  </nav>
+</header>
+<main class="single">
+<section class="hero reveal"><h1 data-i18n="rTitle">طلب عرض سعر</h1><p class="lede" data-i18n="rLede">راجع القايمة، اكتب بياناتك، وابعت. هتشوف تقدير مبدئي، والعرض النهائي بيجي بعد المراجعة.</p></section>
+<section class="card reveal"><h2 data-i18n="rItems">المنتجات المطلوبة</h2><div id="rList"></div><div class="sum" id="rSum"></div></section>
+<section class="card reveal"><h2 data-i18n="rForm">بياناتك</h2><form id="rForm" class="rform" novalidate>
+<label><span data-i18n="fCo">اسم الشركة</span><input id="fCo"></label><label><span data-i18n="fName">اسمك</span><input id="fName"></label><label><span data-i18n="fPhone">تليفون</span><input id="fPhone" inputmode="tel" placeholder="01XXXXXXXXX"></label><label><span data-i18n="fEmail">إيميل</span><input id="fEmail" type="email" placeholder="name@company.example"></label>
+<label><span data-i18n="fDate">تاريخ التسليم المطلوب</span><input id="fDate" type="date"></label><label class="wide"><span data-i18n="fNote">ملاحظات (طباعة، مقاسات خاصة)</span><textarea id="fNote" rows="3"></textarea></label>
+<p class="hint warn" id="fErr"></p><button class="btn primary" type="submit" data-i18n="fSend">ابعت الطلب</button></form>
+<div id="rDone" hidden class="done"></div></section></main><footer class="foot"><p data-i18n="footNote">نموذج تجريبي من مارفالك. «دلتا للتغليف» شركة متخيلة، والمنتجات والأسعار والطلبات مختلقة، ولا يُرسل أي شيء لأي مكان.</p><p class="fine">Marfalk © <span id="year"></span></p></footer>
+<script src="assets/data.js"></script><script src="assets/app.js"></script></body></html>

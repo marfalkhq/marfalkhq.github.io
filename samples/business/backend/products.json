@@ -1,0 +1,242 @@
+[
+ {
+  "id": "bx1",
+  "c": "box",
+  "ar": "كرتونة شحن صغيرة",
+  "en": "Small shipping box",
+  "size": "20×15×10 cm",
+  "p": 6.5,
+  "min": 100,
+  "f": true
+ },
+ {
+  "id": "bx2",
+  "c": "box",
+  "ar": "كرتونة شحن وسط",
+  "en": "Medium shipping box",
+  "size": "30×25×15 cm",
+  "p": 9,
+  "min": 100,
+  "f": false
+ },
+ {
+  "id": "bx3",
+  "c": "box",
+  "ar": "كرتونة شحن كبيرة",
+  "en": "Large shipping box",
+  "size": "45×35×25 cm",
+  "p": 14,
+  "min": 100,
+  "f": false
+ },
+ {
+  "id": "bx4",
+  "c": "box",
+  "ar": "كرتونة بغطاء مطبوع",
+  "en": "Printed-lid box",
+  "size": "25×20×10 cm",
+  "p": 18,
+  "min": 200,
+  "f": true
+ },
+ {
+  "id": "bx5",
+  "c": "box",
+  "ar": "كرتونة هدايا مغناطيس",
+  "en": "Magnetic gift box",
+  "size": "22×22×9 cm",
+  "p": 32,
+  "min": 100,
+  "f": false
+ },
+ {
+  "id": "bx6",
+  "c": "box",
+  "ar": "كرتونة بيتزا",
+  "en": "Pizza box",
+  "size": "30×30×4 cm",
+  "p": 7.5,
+  "min": 300,
+  "f": false
+ },
+ {
+  "id": "bg1",
+  "c": "bag",
+  "ar": "كيس ورق كرافت صغير",
+  "en": "Small kraft bag",
+  "size": "18×8×22 cm",
+  "p": 3.2,
+  "min": 200,
+  "f": false
+ },
+ {
+  "id": "bg2",
+  "c": "bag",
+  "ar": "كيس ورق كرافت كبير",
+  "en": "Large kraft bag",
+  "size": "32×12×41 cm",
+  "p": 5.8,
+  "min": 200,
+  "f": true
+ },
+ {
+  "id": "bg3",
+  "c": "bag",
+  "ar": "كيس بلاستيك بشريط",
+  "en": "Mailer bag",
+  "size": "30×40 cm",
+  "p": 2.4,
+  "min": 500,
+  "f": false
+ },
+ {
+  "id": "bg4",
+  "c": "bag",
+  "ar": "كيس قماش خام مطبوع",
+  "en": "Printed cotton tote",
+  "size": "38×42 cm",
+  "p": 24,
+  "min": 100,
+  "f": false
+ },
+ {
+  "id": "bg5",
+  "c": "bag",
+  "ar": "كيس زيب ستاند أب",
+  "en": "Stand-up zip pouch",
+  "size": "14×22 cm",
+  "p": 4.1,
+  "min": 300,
+  "f": false
+ },
+ {
+  "id": "bg6",
+  "c": "bag",
+  "ar": "كيس هدايا ورق",
+  "en": "Paper gift bag",
+  "size": "24×10×30 cm",
+  "p": 7,
+  "min": 100,
+  "f": false
+ },
+ {
+  "id": "wr1",
+  "c": "wrap",
+  "ar": "بابل راب رول",
+  "en": "Bubble wrap roll",
+  "size": "50 cm × 50 m",
+  "p": 210,
+  "min": 10,
+  "f": true
+ },
+ {
+  "id": "wr2",
+  "c": "wrap",
+  "ar": "شريط لاصق شفاف",
+  "en": "Clear tape",
+  "size": "48 mm × 100 m",
+  "p": 14,
+  "min": 36,
+  "f": false
+ },
+ {
+  "id": "wr3",
+  "c": "wrap",
+  "ar": "شريط مطبوع",
+  "en": "Printed tape",
+  "size": "48 mm × 100 m",
+  "p": 29,
+  "min": 36,
+  "f": false
+ },
+ {
+  "id": "wr4",
+  "c": "wrap",
+  "ar": "ستريتش فيلم",
+  "en": "Stretch film",
+  "size": "50 cm × 300 m",
+  "p": 120,
+  "min": 12,
+  "f": false
+ },
+ {
+  "id": "wr5",
+  "c": "wrap",
+  "ar": "ورق تغليف كرافت",
+  "en": "Kraft wrapping paper",
+  "size": "70 cm × 100 m",
+  "p": 160,
+  "min": 10,
+  "f": false
+ },
+ {
+  "id": "wr6",
+  "c": "wrap",
+  "ar": "حشو ورق مبشور",
+  "en": "Shredded paper fill",
+  "size": "1 kg",
+  "p": 38,
+  "min": 20,
+  "f": false
+ },
+ {
+  "id": "fd1",
+  "c": "food",
+  "ar": "علبة برجر",
+  "en": "Burger box",
+  "size": "12×12×8 cm",
+  "p": 3.6,
+  "min": 500,
+  "f": false
+ },
+ {
+  "id": "fd2",
+  "c": "food",
+  "ar": "علبة وجبات بقسمين",
+  "en": "Two-compartment meal box",
+  "size": "24×18×5 cm",
+  "p": 5.2,
+  "min": 300,
+  "f": true
+ },
+ {
+  "id": "fd3",
+  "c": "food",
+  "ar": "كوب ورق ساخن 8 أونصة",
+  "en": "Hot paper cup 8 oz",
+  "size": "8 oz",
+  "p": 2.1,
+  "min": 500,
+  "f": false
+ },
+ {
+  "id": "fd4",
+  "c": "food",
+  "ar": "كوب بلاستيك بغطاء",
+  "en": "Plastic cup with lid",
+  "size": "16 oz",
+  "p": 2.8,
+  "min": 500,
+  "f": false
+ },
+ {
+  "id": "fd5",
+  "c": "food",
+  "ar": "كيس ورق مقاوم للدهون",
+  "en": "Grease-proof paper bag",
+  "size": "14×24 cm",
+  "p": 1.4,
+  "min": 1000,
+  "f": false
+ },
+ {
+  "id": "fd6",
+  "c": "food",
+  "ar": "علبة حلويات بنافذة",
+  "en": "Window pastry box",
+  "size": "18×18×7 cm",
+  "p": 6.9,
+  "min": 200,
+  "f": false
+ }
+]

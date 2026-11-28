@@ -1,0 +1,34 @@
+.mp{flex-wrap:wrap}
+.mp>a:not(.home-link){color:var(--muted); font-size:14px; text-decoration:none; padding:6px 10px; border-radius:8px}
+.mp>a.on,.mp>a:not(.home-link):hover{color:var(--cyan2,#67e8f9); background:rgba(34,211,238,.08)}
+.badge{font-style:normal; background:var(--violet); color:#fff; border-radius:99px; padding:0 7px; font-size:12px}
+.stat-row{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:22px 0}
+@media(max-width:700px){.stat-row{grid-template-columns:repeat(2,1fr)}}
+.stat-row .stat{background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:14px; padding:14px; text-align:center}
+.stat-row .stat b{display:block; font-size:26px; color:var(--cyan,#22d3ee); font-family:"Space Grotesk",sans-serif}
+.stat-row .stat span{font-size:13px; color:var(--muted)}
+.pgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:14px}
+.pc{background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:6px}
+.pc .thumb{height:90px; border-radius:10px; display:grid; place-items:center; font-size:34px; background:linear-gradient(135deg,rgba(34,211,238,.15),rgba(139,92,246,.18))}
+.pc h3{margin:4px 0 0; font-size:15.5px}.pc small{color:var(--muted)}
+.pc .row{display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:8px; gap:6px}
+.pc .price{font-weight:600; color:var(--cyan2,#67e8f9)}
+.filters{display:grid; grid-template-columns:2fr 1fr 1fr; gap:10px}
+@media(max-width:700px){.filters{grid-template-columns:1fr}}
+.filters input,.filters select,.rform input,.rform textarea{font:inherit; color:var(--txt); background:rgba(255,255,255,.05); border:1px solid var(--line); border-radius:10px; padding:10px 12px; width:100%; box-sizing:border-box}
+.filters select option{background:#0b1030}
+.steps{margin:0; padding-inline-start:22px; color:var(--muted); line-height:2}
+.rform{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+@media(max-width:700px){.rform{grid-template-columns:1fr}}
+.rform label{display:grid; gap:4px; font-size:13.5px; color:var(--muted)}
+.rform .wide,.rform .hint,.rform button{grid-column:1/-1}
+.rrow{display:grid; grid-template-columns:1fr auto auto auto; gap:12px; align-items:center; padding:10px 0; border-bottom:1px dashed var(--line)}
+.rrow input{width:90px; font:inherit; color:var(--txt); background:rgba(255,255,255,.05); border:1px solid var(--line); border-radius:8px; padding:6px 8px}
+.rrow .x{background:none; border:0; color:var(--muted); cursor:pointer; font-size:16px}
+.sum{margin-top:12px; font-size:14px; color:var(--muted)}.sum b{color:var(--cyan2,#67e8f9); font-size:18px}
+.done{background:rgba(52,211,153,.1); border:1px solid rgba(52,211,153,.4); border-radius:12px; padding:16px}
+.vals3{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px}.vals3 div{background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:12px; padding:14px}.vals3 b{display:block}.vals3 span{color:var(--muted); font-size:14px}
+details{border-bottom:1px dashed var(--line); padding:10px 0}summary{cursor:pointer; font-weight:500}details p{color:var(--muted); margin:8px 0 0}
+.modal{position:fixed; inset:0; z-index:60; display:grid; place-items:center; background:rgba(0,0,0,.6); padding:16px}.modal[hidden]{display:none}
+.mbox{background:#121842; border:1px solid var(--line); border-radius:18px; padding:24px; max-width:420px; width:100%}
+a.btn{text-decoration:none; display:inline-block}
