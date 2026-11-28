@@ -1,0 +1,32 @@
+.tk-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:22px}
+@media(max-width:900px){.tk-grid{grid-template-columns:1fr}}
+.eps{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px}
+.eps button{font:12.5px "Space Grotesk",monospace; color:var(--txt); background:rgba(34,211,238,.08); border:1px solid rgba(34,211,238,.3); border-radius:8px; padding:5px 9px; cursor:pointer}
+.eps button:hover{background:rgba(34,211,238,.2)}
+.reqrow{display:flex; gap:8px; margin-bottom:8px}
+.reqrow select,.reqrow input,.addform input,.addform select,.board-bar input,.board-bar select{font:inherit; color:var(--txt); background:rgba(255,255,255,.05); border:1px solid var(--line); border-radius:10px; padding:9px 12px}
+.reqrow input{flex:1; font-family:"Space Grotesk",monospace}
+select option{background:#0b1030}
+.mono,.code{font-family:"Space Grotesk",ui-monospace,monospace; font-size:13px}
+.code{background:#070b22; border:1px solid var(--line); border-radius:12px; padding:12px; overflow:auto; max-height:360px; margin:0; white-space:pre-wrap; word-break:break-word; text-align:left}
+.sub{font-size:14px; margin:16px 0 6px; color:var(--muted)}
+.status{display:inline-block; font:600 14px "Space Grotesk",monospace; padding:4px 12px; border-radius:99px; margin-bottom:10px; border:1px solid var(--line)}
+.status.ok{color:#34d399; border-color:rgba(52,211,153,.5)}.status.err{color:#fca5a5; border-color:rgba(252,165,165,.5)}
+.hist{list-style:none; padding:0; margin:0; font:12.5px "Space Grotesk",monospace}
+.hist li{display:flex; gap:10px; padding:4px 0; border-bottom:1px dashed var(--line); cursor:pointer; direction:ltr}
+.hist li:hover{color:var(--cyan)}
+.hist .c2{color:#34d399}.hist .c4{color:#fca5a5}
+.addform{display:grid; grid-template-columns:2fr 1fr 1fr auto; gap:8px}
+@media(max-width:700px){.addform{grid-template-columns:1fr 1fr}.addform input:first-child{grid-column:1/-1}}
+.board-bar{display:flex; gap:8px; align-items:center; margin:12px 0; flex-wrap:wrap}.board-bar input{flex:1; min-width:140px}
+.board{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:10px}
+.tcard{background:rgba(255,255,255,.04); border:1px solid var(--line); border-inline-start:4px solid var(--violet); border-radius:12px; padding:12px; display:grid; gap:6px}
+.tcard.high{border-inline-start-color:#f87171}.tcard.low{border-inline-start-color:#38bdf8}
+.tcard.done h4{text-decoration:line-through; opacity:.55}
+.tcard h4{margin:0; font-size:15px}.tcard small{color:var(--muted)}
+.tcard .acts{display:flex; gap:6px}
+.tcard .acts button{font:inherit; font-size:12.5px; color:var(--txt); background:transparent; border:1px solid var(--line); border-radius:8px; padding:3px 10px; cursor:pointer}
+.tcard .acts button:hover{border-color:var(--cyan)}
+.tcard .over{color:#fca5a5}
+.reqrow,.status{direction:ltr}
+.status{unicode-bidi:isolate}
