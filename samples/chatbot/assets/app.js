@@ -55,7 +55,7 @@
       .replace(/[\u0660-\u0669]/g, function (d) { return d.charCodeAt(0) - 0x660; })
       .replace(/[^\w\u0600-\u06FF\s-]/g, " ").replace(/\s+/g, " ").trim();
   }
-  function detect(s) { return /[\u0600-\u06FF]/.test(s) ? "ar" : "en"; }
+  function detect(s) { if (/[\u0600-\u06FF]/.test(s)) return "ar"; return /[a-z]{3}/i.test(s.replace(/RH-?\s?\d+/i, "")) ? "en" : lang; }
   function match(text) {
     var n = norm(text), best = null, bestScore = 0;
     kb.forEach(function (e) {

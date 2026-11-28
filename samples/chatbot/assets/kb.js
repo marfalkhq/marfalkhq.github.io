@@ -4,7 +4,7 @@ window.KB_DEFAULT = [
     ar: { t: "الشحن والتوصيل", a: "الشحن لكل المحافظات. القاهرة والجيزة من يومين لتلاتة أيام عمل، والمحافظات الباقية من 3 لـ 5 أيام. الشحن مجاني للطلبات فوق 800 جنيه، وتحت كده 60 جنيه.", k: ["شحن", "توصيل", "ديليفري", "هيوصل", "مصاريف", "بتوصلو"] },
     en: { t: "Shipping and delivery", a: "We ship to every governorate. Cairo and Giza take 2 to 3 working days, the rest 3 to 5. Shipping is free over 800 EGP, otherwise 60 EGP.", k: ["ship", "deliver", "delivery", "shipping cost", "arrive"] } },
   { id: "returns",
-    ar: { t: "الاسترجاع والاستبدال", a: "تقدر تستبدل أو ترجّع خلال 14 يوم من الاستلام، بشرط المنتج يكون بحالته ومعاه العبوة. المبلغ بيرجع في 5 أيام عمل لنفس وسيلة الدفع.", k: ["استرجاع", "ارجاع", "رجوع", "استبدال", "ترجيع", "مرتجع", "رد فلوس"] },
+    ar: { t: "الاسترجاع والاستبدال", a: "تقدر تستبدل أو ترجّع خلال 14 يوم من الاستلام، بشرط المنتج يكون بحالته ومعاه العبوة. المبلغ بيرجع في 5 أيام عمل لنفس وسيلة الدفع.", k: ["استرجاع", "ارجاع", "ارجع", "رجع", "ارجّع", "رجوع", "استبدال", "ترجيع", "مرتجع", "رد فلوس"] },
     en: { t: "Returns and exchanges", a: "You can exchange or return within 14 days of receiving, if the item is unused and in its packaging. Refunds go back to the original payment method in 5 working days.", k: ["return", "exchange", "refund", "money back"] } },
   { id: "payment",
     ar: { t: "طرق الدفع", a: "بنقبل الدفع عند الاستلام، والكروت البنكية، ومحافظ الموبايل. الدفع عند الاستلام فيه رسوم 20 جنيه.", k: ["دفع", "كارت", "فيزا", "كاش", "محفظة", "فودافون كاش", "ادفع"] },
