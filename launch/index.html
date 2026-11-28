@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مارفالك | MARFALK — شات بوت وأتمتة وبيانات ومواقع بأسعار معلنة</title>
+<meta name="description" content="مارفالك استوديو رقمي: شات بوت وأتمتة، تنظيف بيانات، مواقع وتطبيقات وألعاب. أسعار بداية معلنة، وسعر نهائي مكتوب قبل بدء الشغل. MARFALK digital studio: AI chatbots and automation, data cleaning, websites and apps. Published starting prices.">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-0:#070b1d; --navy-1:#0b1030; --navy-2:#131b45;
+  --cyan:#6ee7f9; --cyan-deep:#22d3ee; --violet:#a78bfa; --violet-deep:#8b5cf6;
+  --ink:#eef2ff; --muted:#9aa7d0; --line:rgba(140,160,220,.18);
+  --card:rgba(19,27,69,.55);
+  --font-ar:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-en:"Space Grotesk","IBM Plex Sans Arabic",system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--navy-0);color:var(--ink);font-family:var(--font-ar);line-height:1.75;overflow-x:hidden}
+html[dir="ltr"] body{font-family:var(--font-en)}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1080px,92vw);margin-inline:auto}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+   radial-gradient(50% 40% at 50% -5%,rgba(139,92,246,.22),transparent 70%),
+   radial-gradient(40% 30% at 85% 15%,rgba(34,211,238,.12),transparent 70%),
+   linear-gradient(180deg,#070b1d 0%,#080d24 45%,#070b1d 100%);}
+main,header,footer{position:relative;z-index:1}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);background:rgba(7,11,29,.72);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:32px;height:32px;filter:drop-shadow(0 0 12px rgba(110,231,249,.45))}
+.brand b{font-family:var(--font-en);font-weight:700;letter-spacing:.3em;font-size:14px}
+.nav-links{display:flex;gap:20px;font-size:14px;color:var(--muted)}
+.nav-links a{text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--cyan)}
+.nav-act{display:flex;align-items:center;gap:10px}
+.lang{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 13px;cursor:pointer;font-family:var(--font-en);font-size:12px;letter-spacing:.08em}
+.lang:hover{border-color:var(--cyan);color:var(--cyan)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 26px;border-radius:999px;
+  font-weight:600;font-size:15px;text-decoration:none;color:var(--navy-0);
+  background:linear-gradient(120deg,var(--cyan),var(--violet));
+  box-shadow:0 8px 28px rgba(110,231,249,.22),0 4px 16px rgba(139,92,246,.26);
+  transition:transform .22s ease,box-shadow .22s ease;border:none;cursor:pointer;text-align:center}
+.btn:hover{transform:translateY(-2px)}
+.btn-sm{padding:9px 18px;font-size:14px}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+
+/* hero */
+.hero{padding:clamp(40px,7vw,88px) 0 8px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--cyan);
+  border:1px solid rgba(110,231,249,.32);background:rgba(110,231,249,.07);border-radius:999px;padding:6px 14px;margin-bottom:20px}
+h1{font-size:clamp(30px,5.4vw,54px);line-height:1.22;font-weight:700;letter-spacing:-.01em;max-width:20ch}
+h1 .grad{background:linear-gradient(100deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin-top:18px;font-size:clamp(15px,2vw,18px);color:var(--muted);max-width:60ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-size:13px;color:var(--muted)}
+.trust span{display:inline-flex;align-items:center;gap:7px}
+.trust span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cyan)}
+
+/* sections */
+section{padding:clamp(38px,6vw,64px) 0}
+.s-head{margin-bottom:26px}
+.s-label{font-size:12px;letter-spacing:.18em;color:var(--violet);text-transform:uppercase;font-family:var(--font-en)}
+h2{font-size:clamp(22px,3.4vw,32px);line-height:1.3;margin-top:6px;font-weight:700}
+.s-intro{color:var(--muted);margin-top:10px;max-width:62ch;font-size:15px}
+
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card h3{font-size:17px;margin-bottom:6px;font-weight:600}
+.card p{color:var(--muted);font-size:14.5px}
+.card .price{display:block;margin-top:12px;font-family:var(--font-en);font-weight:600;color:var(--cyan);font-size:15px}
+
+/* service groups */
+.svc{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+.svc .card{padding:22px}
+.svc h3{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:18px}
+.svc h3 em{font-style:normal;font-size:12px;color:var(--violet);font-family:var(--font-en);letter-spacing:.1em}
+ul.rows{list-style:none;margin-top:14px;display:grid;gap:9px}
+ul.rows li{display:flex;justify-content:space-between;gap:14px;font-size:14.5px;padding-bottom:9px;border-bottom:1px dashed rgba(140,160,220,.14)}
+ul.rows li:last-child{border-bottom:none;padding-bottom:0}
+ul.rows li b{font-family:var(--font-en);font-weight:600;color:var(--ink);white-space:nowrap}
+ul.rows li span{color:var(--muted)}
+
+/* bundles */
+.bundle{display:flex;flex-direction:column;gap:6px}
+.bundle .tag{font-size:12px;color:var(--violet);font-family:var(--font-en);letter-spacing:.12em}
+.bundle .sum{font-family:var(--font-en);font-weight:700;font-size:22px;color:var(--ink);margin-top:auto}
+.bundle .sum small{font-size:12px;color:var(--muted);font-weight:400;font-family:var(--font-ar)}
+.bundle ul{list-style:none;margin:8px 0 14px;display:grid;gap:5px;font-size:14px;color:var(--muted)}
+
+/* samples */
+.samples a.sample{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;transition:border-color .2s,transform .2s}
+.samples a.sample:hover{border-color:rgba(110,231,249,.45);transform:translateY(-2px)}
+.samples .lab{font-size:11px;color:var(--cyan);letter-spacing:.14em;font-family:var(--font-en)}
+.samples h3{font-size:16px;margin:6px 0 4px}
+.samples p{font-size:13.5px;color:var(--muted)}
+.samples .go{margin-top:10px;font-size:13px;color:var(--violet)}
+
+/* steps */
+.steps{counter-reset:s;display:grid;gap:12px;grid-template-columns:repeat(4,1fr)}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.step b{font-family:var(--font-en);color:var(--cyan);font-size:13px;letter-spacing:.1em}
+.step h3{font-size:15.5px;margin:6px 0 4px}
+.step p{font-size:13.5px;color:var(--muted)}
+
+/* honest */
+.honest{background:rgba(139,92,246,.08);border:1px solid rgba(167,139,250,.28);border-radius:18px;padding:24px}
+.honest ul{list-style:none;display:grid;gap:10px;margin-top:12px}
+.honest li{position:relative;padding-inline-start:22px;font-size:14.5px;color:#d8ddf5}
+.honest li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--violet)}
+
+/* faq */
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--cyan);font-family:var(--font-en);font-size:19px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin-top:10px;color:var(--muted);font-size:14.5px}
+
+/* contact */
+.contact-card{text-align:center;background:linear-gradient(160deg,rgba(34,211,238,.10),rgba(139,92,246,.12));border:1px solid var(--line);border-radius:22px;padding:clamp(26px,5vw,48px)}
+.contact-card img{width:56px;margin:0 auto 14px;filter:drop-shadow(0 0 18px rgba(110,231,249,.5))}
+.contact-card h2{max-width:24ch;margin:0 auto}
+.contact-card p{color:var(--muted);margin:10px auto 22px;max-width:52ch;font-size:15px}
+.socials{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px;font-size:14px}
+.socials a{text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 15px;transition:.2s}
+.socials a:hover{color:var(--cyan);border-color:rgba(110,231,249,.45)}
+.handle{display:inline-block;margin-top:16px;font-family:var(--font-en);font-size:13px;color:var(--muted);letter-spacing:.08em}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:26px 0 90px;color:var(--muted);font-size:13px}
+.foot{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between;align-items:center}
+.foot a{text-decoration:none;color:var(--muted)}
+.foot a:hover{color:var(--cyan)}
+
+/* sticky mobile cta */
+.sticky{position:fixed;inset-inline:0;bottom:0;z-index:45;display:none;padding:10px 14px;background:rgba(7,11,29,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.sticky .btn{width:100%}
+
+@media (max-width:860px){
+  .g3,.svc,.steps{grid-template-columns:1fr}
+  .g2{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .sticky{display:block}
+}
+@media (max-width:520px){
+  h1{max-width:none}
+  .cta-row .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../"><img src="../icon.svg" alt="MARFALK"><b>MARFALK</b></a>
+    <nav class="nav-links">
+      <a href="#services" data-ar="الخدمات" data-en="Services">الخدمات</a>
+      <a href="#prices" data-ar="الأسعار" data-en="Prices">الأسعار</a>
+      <a href="#samples" data-ar="نماذج الشغل" data-en="Samples">نماذج الشغل</a>
+      <a href="#faq" data-ar="أسئلة" data-en="FAQ">أسئلة</a>
+    </nav>
+    <div class="nav-act">
+      <button class="lang" id="lang" aria-label="Switch language">EN</button>
+      <a class="btn btn-sm" href="mailto:marfalkhq@gmail.com?subject=%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D8%AC%D8%AF%D9%8A%D8%AF" data-ar="ابعتلنا" data-en="Email us">ابعتلنا</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow" data-ar="أسعار بداية معلنة · رد خلال ٤٨ ساعة" data-en="Published starting prices · reply within 48h">أسعار بداية معلنة · رد خلال ٤٨ ساعة</span>
+
+      <!-- variant A -->
+      <div id="hero-a">
+        <h1>
+          <span data-ar="شات بوت يرد على عملائك، وبياناتك" data-en="A chatbot that answers your customers, data">شات بوت يرد على عملائك، وبياناتك</span>
+          <span class="grad" data-ar="نضيفة، وموقع يشتغل بدالك" data-en="that's clean, and a site that works for you">نضيفة، وموقع يشتغل بدالك</span>
+        </h1>
+        <p class="sub" data-ar="استوديو صغير بيعمل شات بوت وأتمتة ونماذج صغيرة على بياناتك، وينضف شيتاتك، ويبني موقعك وتطبيقك. بنتفق على المطلوب والسعر كتابةً قبل ما نبدأ أي شغل."
+           data-en="A small studio building chatbots, automations and small models on your own data, cleaning your spreadsheets, and building your site or app. We agree the scope and price in writing before any work starts.">استوديو صغير بيعمل شات بوت وأتمتة ونماذج صغيرة على بياناتك، وينضف شيتاتك، ويبني موقعك وتطبيقك. بنتفق على المطلوب والسعر كتابةً قبل ما نبدأ أي شغل.</p>
+      </div>
+
+      <!-- variant B -->
+      <div id="hero-b" hidden>
+        <h1>
+          <span data-ar="شغل رقمي بسعر معلن،" data-en="Digital work at a published price,">شغل رقمي بسعر معلن،</span>
+          <span class="grad" data-ar="وسعر نهائي قبل ما نبدأ" data-en="agreed before we start">وسعر نهائي قبل ما نبدأ</span>
+        </h1>
+        <p class="sub" data-ar="كل خدمة ليها سعر بداية مكتوب على الصفحة دي. تبعت المطلوب، تاخد رد بسعر ومدة خلال ٤٨ ساعة، وبعدها بنتفق كتابةً قبل أي شغل. من غير مفاجآت في الفاتورة."
+           data-en="Every service has its starting price written on this page. Send your brief, get a price and timeline within 48 hours, then we agree in writing before any work. No surprises on the invoice.">كل خدمة ليها سعر بداية مكتوب على الصفحة دي. تبعت المطلوب، تاخد رد بسعر ومدة خلال ٤٨ ساعة، وبعدها بنتفق كتابةً قبل أي شغل. من غير مفاجآت في الفاتورة.</p>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn" href="mailto:marfalkhq@gmail.com?subject=%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D8%AC%D8%AF%D9%8A%D8%AF" data-ar="ابعتلنا المطلوب" data-en="Send us your brief">ابعتلنا المطلوب</a>
+        <a class="btn btn-ghost" href="#prices" data-ar="شوف الأسعار" data-en="See prices">شوف الأسعار</a>
+      </div>
+
+      <div class="trust">
+        <span data-ar="أسعار من ١٥٠ ج.م" data-en="From 150 EGP">أسعار من ١٥٠ ج.م</span>
+        <span data-ar="رد خلال ٤٨ ساعة" data-en="Reply within 48 hours">رد خلال ٤٨ ساعة</span>
+        <span data-ar="نماذج شغل حقيقية على الموقع" data-en="Working samples on the site">نماذج شغل حقيقية على الموقع</span>
+        <span data-ar="عربي وإنجليزي" data-en="Arabic and English">عربي وإنجليزي</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEMS -->
+  <section id="problems">
+    <div class="wrap">
+      <div class="s-head">
+        <div class="s-label" data-ar="المشكلة" data-en="The problem">المشكلة</div>
+        <h2 data-ar="تلات حاجات بتاكل وقتك كل يوم" data-en="Three things eating your day">تلات حاجات بتاكل وقتك كل يوم</h2>
+        <p class="s-intro" data-ar="دي المشاكل اللي بنشوفها أكتر مع أصحاب المشاريع الصغيرة، وهي اللي بني على أساسها الخدمات والأسعار." data-en="These are the problems we see most with small business owners, and the services and prices are built around them.">دي المشاكل اللي بنشوفها أكتر مع أصحاب المشاريع الصغيرة، وهي اللي بني على أساسها الخدمات والأسعار.</p>
+      </div>
+      <div class="grid g3">
+        <div class="card">
+          <h3 data-ar="نفس الأسئلة كل يوم" data-en="The same questions daily">نفس الأسئلة كل يوم</h3>
+          <p data-ar="السعر، المواعيد، العنوان، طريقة الدفع. بتكتب نفس الرد عشر مرات في اليوم، وبعد الشغل مفيش حد بيرد." data-en="Price, hours, address, payment. You type the same reply ten times a day, and after hours nobody answers.">السعر، المواعيد، العنوان، طريقة الدفع. بتكتب نفس الرد عشر مرات في اليوم، وبعد الشغل مفيش حد بيرد.</p>
+          <span class="price" data-ar="شات بوت من ٢٬٥٠٠ ج" data-en="Chatbot from 2,500 EGP">شات بوت من ٢٬٥٠٠ ج</span>
+        </div>
+        <div class="card">
+          <h3 data-ar="شيتات مكركبة" data-en="Messy spreadsheets">شيتات مكركبة</h3>
+          <p data-ar="تكرار، مسافات زيادة، تواريخ بأربع أشكال، وكل تقرير بياخد يوم كامل عشان تطلع رقم تثق فيه." data-en="Duplicates, stray spaces, four date formats, and every report takes a full day before you trust the number.">تكرار، مسافات زيادة، تواريخ بأربع أشكال، وكل تقرير بياخد يوم كامل عشان تطلع رقم تثق فيه.</p>
+          <span class="price" data-ar="تنظيف بيانات من ٣٠٠ ج" data-en="Data cleaning from 300 EGP">تنظيف بيانات من ٣٠٠ ج</span>
+        </div>
+        <div class="card">
+          <h3 data-ar="مفيش لينك تبعته" data-en="No link to send">مفيش لينك تبعته</h3>
+          <p data-ar="عميل بيسأل عن شغلك وأسعارك، ومفيش صفحة واحدة تجمع الاتنين. بتبعت صور على واتساب وخلاص." data-en="A customer asks about your work and prices, and there is no single page with both. You send photos on WhatsApp.">عميل بيسأل عن شغلك وأسعارك، ومفيش صفحة واحدة تجمع الاتنين. بتبعت صور على واتساب وخلاص.</p>
+          <span class="price" data-ar="صفحة هبوط من ١٬٥٠٠ ج" data-en="Landing page from 1,500 EGP">صفحة هبوط من ١٬٥٠٠ ج</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="s-head">
+        <div class="s-label" data-ar="الخدمات" data-en="Services">الخدمات</div>
+        <h2 data-ar="ست خدمات أساسية، وخدمات إضافية بعدها" data-en="Six core services, then the extras">ست خدمات أساسية، وخدمات إضافية بعدها</h2>
+        <p class="s-intro" data-ar="الست خدمات الأساسية كلها على نفس المستوى: ذكاء اصطناعي وأتمتة، تنظيف بيانات، مواقع، تطبيقات ويب، تطبيقات موبايل، وألعاب. بعدها تصميم ومستندات وترجمة." data-en="The six core services are all on the same level: AI and automation, data cleaning, websites, web apps, mobile apps, and games. Then design, documents and translation.">الست خدمات الأساسية كلها على نفس المستوى: ذكاء اصطناعي وأتمتة، تنظيف بيانات، مواقع، تطبيقات ويب، تطبيقات موبايل، وألعاب. بعدها تصميم ومستندات وترجمة.</p>
+      </div>
+      <div class="svc">
+        <div class="card">
+          <h3><span data-ar="ذكاء اصطناعي وأتمتة" data-en="AI and automation">ذكاء اصطناعي وأتمتة</span><em>AI</em></h3>
+          <ul class="rows">
+            <li><span data-ar="شات بوت للأسئلة الشائعة" data-en="FAQ chatbot">شات بوت للأسئلة الشائعة</span><b data-ar="من ٢٬٥٠٠ ج" data-en="from 2,500">من ٢٬٥٠٠ ج</b></li>
+            <li><span data-ar="أتمتة مهام متكررة" data-en="Task automation">أتمتة مهام متكررة</span><b data-ar="من ١٬٢٠٠ ج" data-en="from 1,200">من ١٬٢٠٠ ج</b></li>
+            <li><span data-ar="مساعد يجاوب من مستنداتك" data-en="Assistant over your documents">مساعد يجاوب من مستنداتك</span><b data-ar="من ٤٬٥٠٠ ج" data-en="from 4,500">من ٤٬٥٠٠ ج</b></li>
+            <li><span data-ar="نموذج تعلم آلة صغير على بياناتك" data-en="Small ML model on your data">نموذج تعلم آلة صغير على بياناتك</span><b data-ar="من ٣٬٥٠٠ ج" data-en="from 3,500">من ٣٬٥٠٠ ج</b></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span data-ar="تنظيف وتنظيم البيانات" data-en="Data cleaning">تنظيف وتنظيم البيانات</span><em>DATA</em></h3>
+          <ul class="rows">
+            <li><span data-ar="تنظيف بيانات حتى ٥٠٠٠ صف" data-en="Cleaning up to 5,000 rows">تنظيف بيانات حتى ٥٠٠٠ صف</span><b data-ar="من ٣٠٠ ج" data-en="from 300">من ٣٠٠ ج</b></li>
+            <li><span data-ar="تنظيم بيانات الشركة" data-en="Organising company data">تنظيم بيانات الشركة</span><b data-ar="من ٥٠٠ ج" data-en="from 500">من ٥٠٠ ج</b></li>
+            <li><span data-ar="إدخال بيانات (كل ٥٠٠ سجل)" data-en="Data entry (per 500 records)">إدخال بيانات (كل ٥٠٠ سجل)</span><b data-ar="من ٢٠٠ ج" data-en="from 200">من ٢٠٠ ج</b></li>
+            <li><span data-ar="تقرير تحليل بيانات بسيط" data-en="Simple data report">تقرير تحليل بيانات بسيط</span><b data-ar="من ٥٠٠ ج" data-en="from 500">من ٥٠٠ ج</b></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span data-ar="مواقع وتطبيقات وألعاب" data-en="Websites and apps">مواقع وتطبيقات وألعاب</span><em>WEB</em></h3>
+          <ul class="rows">
+            <li><span data-ar="صفحة هبوط" data-en="Landing page">صفحة هبوط</span><b data-ar="من ١٬٥٠٠ ج" data-en="from 1,500">من ١٬٥٠٠ ج</b></li>
+            <li><span data-ar="موقع شركة حتى ٥ صفحات" data-en="Company site, up to 5 pages">موقع شركة حتى ٥ صفحات</span><b data-ar="من ٣٬٥٠٠ ج" data-en="from 3,500">من ٣٬٥٠٠ ج</b></li>
+            <li><span data-ar="تطبيق ويب" data-en="Web app">تطبيق ويب</span><b data-ar="من ٨٬٠٠٠ ج" data-en="from 8,000">من ٨٬٠٠٠ ج</b></li>
+            <li><span data-ar="تطبيق موبايل (نسخة أولى)" data-en="Mobile app (first version)">تطبيق موبايل (نسخة أولى)</span><b data-ar="من ١٠٬٠٠٠ ج" data-en="from 10,000">من ١٠٬٠٠٠ ج</b></li>
+            <li><span data-ar="لعبة ويب بسيطة" data-en="Simple web game">لعبة ويب بسيطة</span><b data-ar="من ٣٬٠٠٠ ج" data-en="from 3,000">من ٣٬٠٠٠ ج</b></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span data-ar="تصميم ومستندات" data-en="Design and documents">تصميم ومستندات</span><em>DESIGN</em></h3>
+          <ul class="rows">
+            <li><span data-ar="تصميم لوجو" data-en="Logo">تصميم لوجو</span><b data-ar="من ٤٠٠ ج" data-en="from 400">من ٤٠٠ ج</b></li>
+            <li><span data-ar="كتالوج حتى ١٢ صفحة" data-en="Catalog, up to 12 pages">كتالوج حتى ١٢ صفحة</span><b data-ar="من ٦٠٠ ج" data-en="from 600">من ٦٠٠ ج</b></li>
+            <li><span data-ar="باقة ١٠ بوستات سوشيال" data-en="10 social posts">باقة ١٠ بوستات سوشيال</span><b data-ar="من ٤٠٠ ج" data-en="from 400">من ٤٠٠ ج</b></li>
+            <li><span data-ar="عرض تقديمي حتى ١٠ شرائح" data-en="Presentation, up to 10 slides">عرض تقديمي حتى ١٠ شرائح</span><b data-ar="من ٣٠٠ ج" data-en="from 300">من ٣٠٠ ج</b></li>
+            <li><span data-ar="بروفايل شركة" data-en="Company profile">بروفايل شركة</span><b data-ar="من ٨٠٠ ج" data-en="from 800">من ٨٠٠ ج</b></li>
+            <li><span data-ar="سيرة ذاتية / ترجمة / إكسل" data-en="CV / translation / spreadsheets">سيرة ذاتية / ترجمة / إكسل</span><b data-ar="من ١٠٠ ج" data-en="from 100">من ١٠٠ ج</b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUNDLES -->
+  <section id="prices">
+    <div class="wrap">
+      <div class="s-head">
+        <div class="s-label" data-ar="باقات" data-en="Bundles">باقات</div>
+        <h2 data-ar="تلات باقات تجمع لك أكتر من خدمة" data-en="Three bundles that put services together">تلات باقات تجمع لك أكتر من خدمة</h2>
+        <p class="s-intro" data-ar="سعر الباقة هو مجموع أسعار الخدمات اللي جواها بالظبط، من غير خصم مخفي ومن غير رسوم مش واضحة. تقدر تاخد أي خدمة لوحدها برضه." data-en="A bundle costs exactly the sum of its services, with no hidden discount and no unclear fees. Every service is also available on its own.">سعر الباقة هو مجموع أسعار الخدمات اللي جواها بالظبط، من غير خصم مخفي ومن غير رسوم مش واضحة. تقدر تاخد أي خدمة لوحدها برضه.</p>
+      </div>
+      <div class="grid g3">
+        <div class="card bundle">
+          <span class="tag">PRESENCE</span>
+          <h3 data-ar="ابدأ بحضور بسيط" data-en="Start with a presence">ابدأ بحضور بسيط</h3>
+          <ul>
+            <li data-ar="صفحة هبوط (١٬٥٠٠ ج)" data-en="Landing page (1,500 EGP)">صفحة هبوط (١٬٥٠٠ ج)</li>
+            <li data-ar="لوجو (٤٠٠ ج)" data-en="Logo (400 EGP)">لوجو (٤٠٠ ج)</li>
+            <li data-ar="١٠ بوستات سوشيال (٤٠٠ ج)" data-en="10 social posts (400 EGP)">١٠ بوستات سوشيال (٤٠٠ ج)</li>
+          </ul>
+          <div class="sum">2,300 <small data-ar="ج.م" data-en="EGP">ج.م</small></div>
+        </div>
+        <div class="card bundle">
+          <span class="tag">DATA</span>
+          <h3 data-ar="نظّم بياناتك" data-en="Get your data in order">نظّم بياناتك</h3>
+          <ul>
+            <li data-ar="تنظيف بيانات (٣٠٠ ج)" data-en="Data cleaning (300 EGP)">تنظيف بيانات (٣٠٠ ج)</li>
+            <li data-ar="تنظيم بيانات الشركة (٥٠٠ ج)" data-en="Organising company data (500 EGP)">تنظيم بيانات الشركة (٥٠٠ ج)</li>
+            <li data-ar="تقرير تحليل بسيط (٥٠٠ ج)" data-en="Simple data report (500 EGP)">تقرير تحليل بسيط (٥٠٠ ج)</li>
+          </ul>
+          <div class="sum">1,300 <small data-ar="ج.م" data-en="EGP">ج.م</small></div>
+        </div>
+        <div class="card bundle">
+          <span class="tag">AI</span>
+          <h3 data-ar="شات بوت وأتمتة" data-en="Chatbot and automation">شات بوت وأتمتة</h3>
+          <ul>
+            <li data-ar="شات بوت للأسئلة الشائعة (٢٬٥٠٠ ج)" data-en="FAQ chatbot (2,500 EGP)">شات بوت للأسئلة الشائعة (٢٬٥٠٠ ج)</li>
+            <li data-ar="أتمتة مهمة متكررة واحدة (١٬٢٠٠ ج)" data-en="One repeated-task automation (1,200 EGP)">أتمتة مهمة متكررة واحدة (١٬٢٠٠ ج)</li>
+          </ul>
+          <div class="sum">3,700 <small data-ar="ج.م" data-en="EGP">ج.م</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAMPLES -->
+  <section id="samples">
+    <div class="wrap">
+      <div class="s-head">
+        <div class="s-label" data-ar="نماذج" data-en="Samples">نماذج</div>
+        <h2 data-ar="شوف المستوى قبل ما تدفع" data-en="See the level before you pay">شوف المستوى قبل ما تدفع</h2>
+        <p class="s-intro" data-ar="دي نماذج تجريبية من إنتاجنا، بأسماء وبيانات مخترعة. مش شغل عملاء، وبنقولها صريحة." data-en="These are sample projects we built, with invented names and data. Not client work, and we say so plainly.">دي نماذج تجريبية من إنتاجنا، بأسماء وبيانات مخترعة. مش شغل عملاء، وبنقولها صريحة.</p>
+      </div>
+      <div class="grid g3 samples">
+        <a class="sample" href="../samples/chatbot.html">
+          <span class="lab" data-ar="نموذج تجريبي" data-en="SAMPLE">نموذج تجريبي</span>
+          <h3 data-ar="شات بوت يجاوب من الأسئلة الشائعة" data-en="Chatbot answering from an FAQ">شات بوت يجاوب من الأسئلة الشائعة</h3>
+          <p data-ar="يشتغل في المتصفح، ويرد من قايمة أسئلة جاهزة ويحوّل الباقي." data-en="Runs in the browser, answers from a prepared FAQ, hands the rest over.">يشتغل في المتصفح، ويرد من قايمة أسئلة جاهزة ويحوّل الباقي.</p>
+          <span class="go" data-ar="افتح النموذج ←" data-en="Open sample →">افتح النموذج ←</span>
+        </a>
+        <a class="sample" href="../samples/data-cleaning.html">
+          <span class="lab" data-ar="نموذج تجريبي" data-en="SAMPLE">نموذج تجريبي</span>
+          <h3 data-ar="تنظيف بيانات: قبل وبعد" data-en="Data cleaning: before and after">تنظيف بيانات: قبل وبعد</h3>
+          <p data-ar="جدول فيه تكرار وفراغات وتواريخ مختلفة، وشكله بعد التنظيف." data-en="A sheet with duplicates, blanks and mixed dates, and the same sheet cleaned.">جدول فيه تكرار وفراغات وتواريخ مختلفة، وشكله بعد التنظيف.</p>
+          <span class="go" data-ar="افتح النموذج ←" data-en="Open sample →">افتح النموذج ←</span>
+        </a>
+        <a class="sample" href="../samples/landing.html">
+          <span class="lab" data-ar="نموذج تجريبي" data-en="SAMPLE">نموذج تجريبي</span>
+          <h3 data-ar="صفحة هبوط لمنتج" data-en="Product landing page">صفحة هبوط لمنتج</h3>
+          <p data-ar="صفحة سريعة بهدف واحد: تحويل الزائر لعميل." data-en="A fast page with one goal: turn a visitor into a customer.">صفحة سريعة بهدف واحد: تحويل الزائر لعميل.</p>
+          <span class="go" data-ar="افتح النموذج ←" data-en="Open sample →">افتح النموذج ←</span>
+        </a>
+        <a class="sample" href="../samples/business-website.html">
+          <span class="lab" data-ar="نموذج تجريبي" data-en="SAMPLE">نموذج تجريبي</span>
+          <h3 data-ar="موقع شركة من ٥ صفحات" data-en="Five-page company site">موقع شركة من ٥ صفحات</h3>
+          <p data-ar="الرئيسية، الخدمات، الأعمال، من نحن، وتواصل." data-en="Home, services, work, about and contact.">الرئيسية، الخدمات، الأعمال، من نحن، وتواصل.</p>
+          <span class="go" data-ar="افتح النموذج ←" data-en="Open sample →">افتح النموذج ←</span>
+        </a>
+        <a class="sample" href="../samples/delivery-calculator/">
+          <span class="lab" data-ar="نموذج تجريبي" data-en="SAMPLE">نموذج تجريبي</span>
+          <h3 data-ar="تطبيق ويب: حاسبة توصيل" data-en="Web app: delivery calculator">تطبيق ويب: حاسبة توصيل</h3>
+          <p data-ar="مناطق ونقاط توقف ومركبات، وعرض سعر بيتحدث لحظيًا وقابل للطباعة." data-en="Zones, stops and vehicles, with a live quote you can print.">مناطق ونقاط توقف ومركبات، وعرض سعر بيتحدث لحظيًا وقابل للطباعة.</p>
+          <span class="go" data-ar="افتح النموذج ←" data-en="Open sample →">افتح النموذج ←</span>
+        </a>
+        <a class="sample" href="../">
+          <span class="lab" data-ar="الموقع الكامل" data-en="FULL SITE">الموقع الكامل</span>
+          <h3 data-ar="كل الخدمات والأسعار في مكان واحد" data-en="All services and prices in one place">كل الخدمات والأسعار في مكان واحد</h3>
+          <p data-ar="٢٣ خدمة، والنماذج، وخطوات الشغل." data-en="23 services, the samples, and how we work.">٢٣ خدمة، والنماذج، وخطوات الشغل.</p>
+          <span class="go" data-ar="افتح الموقع ←" data-en="Open the site →">افتح الموقع ←</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="wrap">
+      <div class="s-head">
+        <div class="s-label" data-ar="إزاي بنشتغل" data-en="How it works">إزاي بنشتغل</div>
+        <h2 data-ar="أربع خطوات، وآخر خطوة بتسليم الملفات" data-en="Four steps, ending with the files">أربع خطوات، وآخر خطوة بتسليم الملفات</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><b>01</b><h3 data-ar="قولنا المطلوب" data-en="Send the brief">قولنا المطلوب</h3><p data-ar="رسالة واحدة، حتى لو مش مرتبة. لو محتاج تفاصيل هنقولك." data-en="One message, even a rough one. We ask for details if we need them.">رسالة واحدة، حتى لو مش مرتبة. لو محتاج تفاصيل هنقولك.</p></div>
+        <div class="step"><b>02</b><h3 data-ar="سعر ومدة" data-en="Price and timeline">سعر ومدة</h3><p data-ar="رد خلال ٤٨ ساعة بسعر نهائي ومدة محددة، كتابةً." data-en="A reply within 48 hours with a final price and a set timeline, in writing.">رد خلال ٤٨ ساعة بسعر نهائي ومدة محددة، كتابةً.</p></div>
+        <div class="step"><b>03</b><h3 data-ar="تنفيذ ومراجعة" data-en="Build and review">تنفيذ ومراجعة</h3><p data-ar="بنشتغل ونبعتلك تحديثات، وتراجع قبل التسليم." data-en="We build, send updates, and you review before delivery.">بنشتغل ونبعتلك تحديثات، وتراجع قبل التسليم.</p></div>
+        <div class="step"><b>04</b><h3 data-ar="تسليم" data-en="Delivery">تسليم</h3><p data-ar="تستلم الملفات أو اللينك، ومعاك دعم بعد التسليم." data-en="You get the files or the link, plus support after delivery.">تستلم الملفات أو اللينك، ومعاك دعم بعد التسليم.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HONEST -->
+  <section id="terms">
+    <div class="wrap">
+      <div class="honest">
+        <h2 data-ar="قبل ما تدفع، دي الحقيقة كاملة" data-en="Before you pay, the whole truth">قبل ما تدفع، دي الحقيقة كاملة</h2>
+        <ul>
+          <li data-ar="الأسعار المكتوبة أسعار بداية. السعر النهائي بيتحدد بعد ما نعرف تفاصيل شغلك، وبنكتبه قبل ما نبدأ." data-en="The prices shown are starting prices. The final price is set after we know your details, and we put it in writing before starting.">الأسعار المكتوبة أسعار بداية. السعر النهائي بيتحدد بعد ما نعرف تفاصيل شغلك، وبنكتبه قبل ما نبدأ.</li>
+          <li data-ar="مفيش وعود بأرقام نتايج. مش هنقولك نسبة زيادة مبيعات أو دقة نموذج قبل ما نشوف بياناتك ونجرب." data-en="No promises of result numbers. We will not claim a sales lift or a model accuracy before we see your data and test it.">مفيش وعود بأرقام نتايج. مش هنقولك نسبة زيادة مبيعات أو دقة نموذج قبل ما نشوف بياناتك ونجرب.</li>
+          <li data-ar="لو الخدمة محتاجة اشتراك مدفوع من طرف تاني (زي خدمة ذكاء اصطناعي أو استضافة أو دومين)، بنقولك التكلفة دي على العميل قبل ما نبدأ، ومش بنخبيها في السعر." data-en="If a service needs a paid third-party subscription (an AI API, hosting, a domain), we tell you it is billed to you before we start, and we do not hide it in the price.">لو الخدمة محتاجة اشتراك مدفوع من طرف تاني (زي خدمة ذكاء اصطناعي أو استضافة أو دومين)، بنقولك التكلفة دي على العميل قبل ما نبدأ، ومش بنخبيها في السعر.</li>
+          <li data-ar="كل النماذج المعروضة على الصفحة من إنتاجنا وبأسماء وبيانات مخترعة، ومفيش ولا نموذج بيقول إنه شغل عميل." data-en="Every sample shown here is our own work with invented names and data; none is presented as client work.">كل النماذج المعروضة على الصفحة من إنتاجنا وبأسماء وبيانات مخترعة، ومفيش ولا نموذج بيقول إنه شغل عميل.</li>
+          <li data-ar="الدفع بعد الاتفاق على النطاق، وتقدر تطلب تعديلات في مرحلة المراجعة زي ما بنتفق." data-en="Payment comes after the scope is agreed, and review-stage changes follow what we agreed.">الدفع بعد الاتفاق على النطاق، وتقدر تطلب تعديلات في مرحلة المراجعة زي ما بنتفق.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="s-head">
+        <div class="s-label" data-ar="أسئلة" data-en="FAQ">أسئلة</div>
+        <h2 data-ar="أسئلة بتتكرر قبل أول شغل" data-en="Questions that come up before the first job">أسئلة بتتكرر قبل أول شغل</h2>
+      </div>
+
+      <details>
+        <summary data-ar="إزاي بتحددوا السعر النهائي؟" data-en="How do you set the final price?">إزاي بتحددوا السعر النهائي؟</summary>
+        <p data-ar="على حسب حجم الشغل: عدد الصفحات أو الصفوف أو الأسئلة، والمدة، ولو فيه تكامل مع أنظمة تانية. بنبعتلك رقم واحد ومدة واحدة، وبنكتبهم قبل البدء. السعر اللي على الصفحة هو الحد الأدنى." data-en="By the size of the work: pages, rows or questions, the timeline, and any integrations. We send one number and one timeline, in writing before we start. The page price is the minimum.">على حسب حجم الشغل: عدد الصفحات أو الصفوف أو الأسئلة، والمدة، ولو فيه تكامل مع أنظمة تانية. بنبعتلك رقم واحد ومدة واحدة، وبنكتبهم قبل البدء. السعر اللي على الصفحة هو الحد الأدنى.</p>
+      </details>
+
+      <details>
+        <summary data-ar="أنا مش فاهم في الذكاء الاصطناعي، ينفع لشغلي؟" data-en="I don't understand AI. Is it for my business?">أنا مش فاهم في الذكاء الاصطناعي، ينفع لشغلي؟</summary>
+        <p data-ar="مش لازم تفهم. ابعتلنا نوع شغلك والأسئلة اللي بتتكرر، وإحنا نقولك لو الشات بوت أو الأتمتة هتوفر وقت فعلًا. ولو مش مناسب، بنقولك مش مناسب بدل ما نبيعلك حاجة مش هتستخدمها." data-en="You don't need to. Send your type of business and the questions you repeat, and we say whether a chatbot or automation would actually save time. If it isn't a fit, we say so instead of selling you something you won't use.">مش لازم تفهم. ابعتلنا نوع شغلك والأسئلة اللي بتتكرر، وإحنا نقولك لو الشات بوت أو الأتمتة هتوفر وقت فعلًا. ولو مش مناسب، بنقولك مش مناسب بدل ما نبيعلك حاجة مش هتستخدمها.</p>
+      </details>
+
+      <details>
+        <summary data-ar="الشغل بياخد قد إيه؟" data-en="How long does it take?">الشغل بياخد قد إيه؟</summary>
+        <p data-ar="المهام الصغيرة (سيرة ذاتية، عرض، تنظيف شيت) من يوم لتلاتة. الصفحة أو اللوجو من ٣ لـ ٧ أيام. الموقع أو التطبيق بيتحدد بعد معرفة المطلوب، وبنكتب المدة في العرض." data-en="Small tasks (CV, deck, cleaning a sheet) take one to three days. A page or logo, three to seven. A site or app is estimated after we know the scope, and the timeline goes in the quote.">المهام الصغيرة (سيرة ذاتية، عرض، تنظيف شيت) من يوم لتلاتة. الصفحة أو اللوجو من ٣ لـ ٧ أيام. الموقع أو التطبيق بيتحدد بعد معرفة المطلوب، وبنكتب المدة في العرض.</p>
+      </details>
+
+      <details>
+        <summary data-ar="بتشتغلوا مع حد بره مصر؟" data-en="Do you work with clients outside Egypt?">بتشتغلوا مع حد بره مصر؟</summary>
+        <p data-ar="أيوه، والشغل بيتسلم أونلاين. الأسعار على الصفحة بالجنيه المصري، وبنبعتلك المعادل بالدولار أو الريال وقت الاتفاق لو محتاج." data-en="Yes, delivered online. Page prices are in Egyptian pounds, and we send the USD or SAR equivalent at the agreed rate when you need it.">أيوه، والشغل بيتسلم أونلاين. الأسعار على الصفحة بالجنيه المصري، وبنبعتلك المعادل بالدولار أو الريال وقت الاتفاق لو محتاج.</p>
+      </details>
+
+      <details>
+        <summary data-ar="بياناتي هتتبعت لمين؟" data-en="Who sees my data?">بياناتي هتتبعت لمين؟</summary>
+        <p data-ar="الملفات بتتستخدم في الشغل بس، ومش بنشاركها مع طرف تالت. لو الخدمة محتاجة خدمة ذكاء اصطناعي خارجية، بنقولك قبل ما نبعت أي حاجة، وتقدر ترفض." data-en="Files are used for the work only and not shared with a third party. If a job needs an external AI service, we tell you before sending anything, and you can refuse.">الملفات بتتستخدم في الشغل بس، ومش بنشاركها مع طرف تالت. لو الخدمة محتاجة خدمة ذكاء اصطناعي خارجية، بنقولك قبل ما نبعت أي حاجة، وتقدر ترفض.</p>
+      </details>
+
+      <details>
+        <summary data-ar="إيه اللي محتاج أبعته مع الرسالة؟" data-en="What should I send with my message?">إيه اللي محتاج أبعته مع الرسالة؟</summary>
+        <p data-ar="الملف أو اللينك لو موجود، والمطلوب بكلامك، والمدة اللي محتاجها، وميزانيتك لو عندك رقم. مش لازم كل حاجة، بس كل معلومة بتقرّب العرض من اللي محتاجه." data-en="The file or link if you have one, what you need in your words, your deadline, and your budget if you have a number. Not all of it is required, but each detail makes the quote closer.">الملف أو اللينك لو موجود، والمطلوب بكلامك، والمدة اللي محتاجها، وميزانيتك لو عندك رقم. مش لازم كل حاجة، بس كل معلومة بتقرّب العرض من اللي محتاجه.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-card">
+        <img src="../icon.svg" alt="">
+        <h2 data-ar="عندك شغل؟ ابعتلنا المطلوب" data-en="Got work? Send us the brief">عندك شغل؟ ابعتلنا المطلوب</h2>
+        <p data-ar="اكتب اللي محتاجه بكلامك، وإحنا نرد بسعر ومدة خلال ٤٨ ساعة. قبل أي شغل بنتفق كتابةً على النطاق والسعر." data-en="Describe what you need in your own words and we reply with a price and timeline within 48 hours. Before any work we agree the scope and price in writing.">اكتب اللي محتاجه بكلامك، وإحنا نرد بسعر ومدة خلال ٤٨ ساعة. قبل أي شغل بنتفق كتابةً على النطاق والسعر.</p>
+        <a class="btn" href="mailto:marfalkhq@gmail.com?subject=%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D8%AC%D8%AF%D9%8A%D8%AF" data-ar="marfalkhq@gmail.com" data-en="marfalkhq@gmail.com">marfalkhq@gmail.com</a>
+        <div class="socials">
+          <a href="https://instagram.com/marfalkhq" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://tiktok.com/@marfalkhq" target="_blank" rel="noopener">TikTok</a>
+          <a href="https://x.com/marfalkhq" target="_blank" rel="noopener">X</a>
+          <a href="https://youtube.com/@marfalkhq" target="_blank" rel="noopener">YouTube</a>
+        </div>
+        <span class="handle" dir="ltr">@marfalkhq</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>MARFALK · <span data-ar="القاهرة، مصر" data-en="Cairo, Egypt">القاهرة، مصر</span></span>
+    <span data-ar="الأسعار تقديرية وتتأكد كتابةً قبل البدء" data-en="Prices are estimates and are confirmed in writing before work starts">الأسعار تقديرية وتتأكد كتابةً قبل البدء</span>
+    <a href="../" data-ar="الموقع الكامل ←" data-en="Full site →">الموقع الكامل ←</a>
+  </div>
+</footer>
+
+<div class="sticky">
+  <a class="btn" href="mailto:marfalkhq@gmail.com?subject=%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D8%AC%D8%AF%D9%8A%D8%AF" data-ar="ابعتلنا المطلوب" data-en="Send us your brief">ابعتلنا المطلوب</a>
+</div>
+
+<script>
+(function(){
+  // A/B variant: /launch/?v=b switches the hero. Default is variant a.
+  var v = (new URLSearchParams(location.search).get('v') || 'a').toLowerCase();
+  if (v === 'b') {
+    document.getElementById('hero-a').hidden = true;
+    document.getElementById('hero-b').hidden = false;
+  }
+  document.documentElement.dataset.variant = (v === 'b') ? 'b' : 'a';
+
+  // language toggle
+  var lang = document.getElementById('lang');
+  function setLang(l){
+    var ar = l !== 'en';
+    document.documentElement.lang = ar ? 'ar' : 'en';
+    document.documentElement.dir = ar ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-ar]').forEach(function(el){
+      var t = el.getAttribute(ar ? 'data-ar' : 'data-en');
+      if (t) el.textContent = t;
+    });
+    lang.textContent = ar ? 'EN' : 'ع';
+    try { localStorage.setItem('mf-lang', ar ? 'ar' : 'en'); } catch(e){}
+  }
+  lang.addEventListener('click', function(){
+    setLang(document.documentElement.lang === 'ar' ? 'en' : 'ar');
+  });
+  try { if (localStorage.getItem('mf-lang') === 'en') setLang('en'); } catch(e){}
+})();
+</script>
+</body>
+</html>

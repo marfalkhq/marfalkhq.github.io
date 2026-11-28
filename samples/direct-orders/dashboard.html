@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شاشة المطعم — دِفّة | نموذج من Marfalk</title>
+<meta name="description" content="شاشة المطعم: الطلبات، المبيعات، العمولة اللي بتوفرها، وإدارة المنيو. نموذج عرض من Marfalk.">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<div class="demo-bar">
+  شاشة المطعم — نسخة عرض من <strong>Marfalk</strong> · بيانات تجريبية · <a href="index.html">افتح صفحة العملاء</a>
+</div>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="logo" href="index.html">
+      <span class="logo-mark">د</span>
+      <span class="logo-txt"><b>دِفّة</b><span>لوحة المطعم</span></span>
+    </a>
+    <div class="hdr-right">
+      <span class="status"><span class="dot"></span> متصل</span>
+      <a class="cart-btn" href="index.html" style="text-decoration:none">صفحة العملاء ↗</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="dash-h">
+    <div>
+      <h1>النهاردة في دِفّة</h1>
+      <p>كل طلب جاي من صفحتك المباشرة، من غير عمولة لأي منصة.</p>
+    </div>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="tabs">
+    <button class="tab on" data-tab="orders">الطلبات</button>
+    <button class="tab" data-tab="calc">حاسبة العمولة</button>
+    <button class="tab" data-tab="menu">المنيو</button>
+  </div>
+
+  <section id="pane-orders" class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:10px;flex-wrap:wrap">
+      <b style="font-size:15px">آخر الطلبات</b>
+      <span style="font-size:12px;color:#b9a99a">اضغط «الخطوة اللي بعدها» عشان تغيّر حالة الطلب</span>
+    </div>
+    <div id="orders"></div>
+  </section>
+
+  <section id="pane-calc" class="panel" style="display:none">
+    <b style="font-size:15px">لو طلباتك لسه جاية من تطبيق توصيل بعمولة، بتدفع كام؟</b>
+    <p class="hint" style="margin-bottom:14px">النسب من نطاق معلن في السوق المصري (15%–25%) ومش عقدك إنت. حط رقمك الحقيقي.</p>
+    <div class="calc">
+      <div class="field"><label>عدد الطلبات في الشهر</label><input id="cOrders" type="number" value="300" min="0"></div>
+      <div class="field"><label>متوسط قيمة الطلب (ج.م)</label><input id="cAvg" type="number" value="400" min="0"></div>
+      <div class="field"><label>نسبة العمولة (%)</label><input id="cPct" type="number" value="20" min="0" max="50"></div>
+      <div class="field"><label>اشتراك Marfalk (ج.م/شهر)</label><input id="cSub" type="number" value="350" min="0"></div>
+    </div>
+    <div class="calc-out" id="calcOut"></div>
+    <p class="hint">الحساب ده تقديري: بيفترض إن الطلبات دي هتتحول لصفحتك المباشرة. في الحقيقة بتفضل جزء من العملاء الجدد على تطبيق التوصيل، وده طبيعي.</p>
+  </section>
+
+  <section id="pane-menu" class="panel" style="display:none">
+    <b style="font-size:15px">المنيو — وقّف أي صنف خلص</b>
+    <p class="hint" style="margin-bottom:12px">التغيير بيظهر فورًا على صفحة العملاء على نفس الجهاز.</p>
+    <div id="menuList"></div>
+  </section>
+
+  <p class="hint" style="margin:18px 0 34px">
+    <a href="index.html" style="color:#ffd08a">← ارجع لصفحة العملاء واعمل طلب</a> وشوفه بيظهر هنا.
+  </p>
+</main>
+
+<footer class="ft">
+  <div class="wrap ft-in">
+    <div><span class="made">نموذج عرض من Marfalk · بيانات وأسعار تجريبية · مفيش أي اتصال بأنظمة دفع حقيقية</span></div>
+  </div>
+</footer>
+
+<script src="assets/dash.js"></script>
+</body>
+</html>

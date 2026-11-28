@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دِفّة — طلب مباشر | نموذج من Marfalk</title>
+<meta name="description" content="نموذج صفحة طلب مباشر لمطعم: منيو، سلة، توصيل حسب المنطقة، والطلب يوصلك على واتساب من غير عمولة. نموذج عرض من Marfalk.">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<div class="demo-bar">
+  نسخة عرض من <strong>Marfalk</strong> — الأسعار والطلبات تجريبية ومحفوظة على جهازك فقط ·
+  <a href="dashboard.html">افتح شاشة المطعم</a>
+</div>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="logo" href="index.html">
+      <span class="logo-mark">د</span>
+      <span class="logo-txt"><b>دِفّة</b><span>مشويات وأكل بيتي · المعادي</span></span>
+    </a>
+    <div class="hdr-right">
+      <span class="status"><span class="dot"></span> مفتوح الآن · لحد 2 ص</span>
+      <button class="cart-btn" id="openCart">السلة <span class="cart-count" id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <img src="assets/photos/grill.jpg" alt="طبق مشويات مشوي على الفحم" onerror="this.style.display='none'">
+  <div class="hero-txt">
+    <div class="wrap">
+      <h1>اطلب من دِفّة مباشرة</h1>
+      <p>مشويات على الفحم وأكل بيتي. الطلب بيوصلك على واتساب المطعم في ثانية، من غير أي عمولة على الطلب.</p>
+      <div class="chips">
+        <span class="chip">توصيل 30–75 دقيقة</span>
+        <span class="chip">حد أدنى 150 ج</span>
+        <span class="chip">كاش عند الاستلام أو إنستاباي</span>
+        <span class="chip">تأكيد على واتساب</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="cats">
+  <div class="wrap cats-in" id="cats"></div>
+</nav>
+
+<main class="wrap" id="menu"></main>
+
+<footer class="ft">
+  <div class="wrap ft-in">
+    <div>
+      <b style="color:#f6efe6">دِفّة</b> — كورنيش المعادي، القاهرة · 12 ظهرًا – 2 صباحًا<br>
+      <span class="made">نموذج عرض من Marfalk · كل الأسعار والبيانات تجريبية</span>
+    </div>
+    <div style="display:flex;gap:14px">
+      <a href="dashboard.html">شاشة المطعم</a>
+      <a href="#" id="footWa">واتساب المطعم</a>
+    </div>
+  </div>
+</footer>
+
+<div class="veil" id="veil"></div>
+
+<aside class="drawer" id="drawer" aria-label="سلة الطلب">
+  <div class="drawer-h">
+    <h2>سلة الطلب</h2>
+    <button class="x" id="closeCart" aria-label="إغلاق">×</button>
+  </div>
+  <div class="drawer-b" id="cartBody"></div>
+  <div class="drawer-f" id="cartFoot"></div>
+</aside>
+
+<div class="done" id="done">
+  <div class="done-card">
+    <div class="done-ic">✓</div>
+    <h2>طلبك اتسجل</h2>
+    <p>ده اللي هيوصل للمطعم على واتساب في النسخة الحقيقية.</p>
+    <div class="receipt" id="receipt"></div>
+    <a class="wa" id="waLink" href="#" target="_blank" rel="noopener">ابعت الطلب على واتساب المطعم</a>
+    <div class="note" id="doneNote">في النسخة الحقيقية الرابط بيفتح محادثة واتساب المطعم والطلب مكتوب جاهز — المطعم يبعت «تم» ويبدأ التحضير.</div>
+    <button class="ghost" id="doneClose">رجوع للمنيو</button>
+  </div>
+</div>
+
+<script src="assets/store.js"></script>
+</body>
+</html>
