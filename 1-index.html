@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مارفالك | MARFALK — استوديو رقمي</title>
+<meta name="description" content="مارفالك استوديو رقمي: مواقع وتطبيقات ويب، تنظيم وتنظيف البيانات، وتصميم الهوية البصرية. MARFALK is a digital studio: websites, web apps, data cleaning, and brand design.">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<canvas id="cosmos" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top">
+    <img src="icon.svg" alt="MARFALK" class="brand-icon">
+    <span class="brand-word">MARFALK</span>
+  </a>
+  <nav class="nav-links">
+    <a href="#services" data-ar="الخدمات" data-en="Services">الخدمات</a>
+    <a href="#work" data-ar="أعمالنا" data-en="Work">أعمالنا</a>
+    <a href="#pricing" data-ar="الأسعار" data-en="Pricing">الأسعار</a>
+    <a href="#process" data-ar="إزاي بنشتغل" data-en="Process">إزاي بنشتغل</a>
+  </nav>
+  <div class="nav-actions">
+    <button id="langToggle" class="lang-toggle" aria-label="Switch language">EN</button>
+    <a href="#contact" class="btn btn-small" data-ar="اطلب مشروعك" data-en="Start a project">اطلب مشروعك</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow reveal" data-ar="استوديو رقمي مستقل — مصر" data-en="Independent digital studio — Egypt">استوديو رقمي مستقل — مصر</p>
+      <h1 class="hero-title reveal d1">
+        <span data-ar="نبني حضورك الرقمي" data-en="We build your digital">نبني حضورك الرقمي</span>
+        <span class="grad" data-ar="من أول فكرة لآخر بكسل" data-en="presence, idea to pixel">من أول فكرة لآخر بكسل</span>
+      </h1>
+      <p class="hero-sub reveal d2" data-ar="مواقع وتطبيقات ويب، بيانات نضيفة ومرتبة، وهوية بصرية تليق بشركتك. شغل بجودة عالمية، وأسعار تبدأ من ١٥٠ جنيه." data-en="Websites and web apps, clean organized data, and brand design that fits your company. World-class work, starting at EGP 150.">مواقع وتطبيقات ويب، بيانات نضيفة ومرتبة، وهوية بصرية تليق بشركتك. شغل بجودة عالمية، وأسعار تبدأ من ١٥٠ جنيه.</p>
+      <div class="hero-cta reveal d3">
+        <a href="#work" class="btn" data-ar="شوف شغلنا" data-en="See our work">شوف شغلنا</a>
+        <a href="#contact" class="btn btn-ghost" data-ar="كلمنا" data-en="Talk to us">كلمنا</a>
+      </div>
+      <div class="hero-stats reveal d4">
+        <div class="stat"><b>17</b><span data-ar="خدمة" data-en="services">خدمة</span></div>
+        <div class="stat"><b data-ar="عربي + English" data-en="Arabic + English">عربي + English</b><span data-ar="بلغتين" data-en="bilingual">بلغتين</span></div>
+        <div class="stat"><b>48h</b><span data-ar="رد على طلبك" data-en="reply to your brief">رد على طلبك</span></div>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true"><span></span></div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <span data-ar="مواقع ويب" data-en="Websites">مواقع ويب</span><i>✦</i>
+      <span data-ar="تطبيقات ويب" data-en="Web apps">تطبيقات ويب</span><i>✦</i>
+      <span data-ar="تنظيف بيانات" data-en="Data cleaning">تنظيف بيانات</span><i>✦</i>
+      <span data-ar="لوجوهات" data-en="Logos">لوجوهات</span><i>✦</i>
+      <span data-ar="كتالوجات" data-en="Catalogs">كتالوجات</span><i>✦</i>
+      <span data-ar="عروض تقديمية" data-en="Presentations">عروض تقديمية</span><i>✦</i>
+      <span data-ar="إدخال بيانات" data-en="Data entry">إدخال بيانات</span><i>✦</i>
+      <span data-ar="ملفات Excel" data-en="Excel & Sheets">ملفات Excel</span><i>✦</i>
+      <span data-ar="ترجمة" data-en="Translation">ترجمة</span><i>✦</i>
+      <span data-ar="بحث سوق" data-en="Market research">بحث سوق</span><i>✦</i>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <p class="section-eyebrow reveal" data-ar="اللي بنقدمه" data-en="What we do">اللي بنقدمه</p>
+    <h2 class="section-title reveal" data-ar="١٧ خدمة، تلات عائلات" data-en="17 services, three families">١٧ خدمة، تلات عائلات</h2>
+    <div class="service-groups">
+      <article class="svc-card tilt reveal">
+        <div class="svc-num">01</div>
+        <h3 data-ar="وجودك على الويب" data-en="Your web presence">وجودك على الويب</h3>
+        <p data-ar="من صفحة هبوط سريعة لتطبيق ويب كامل. تصميم متجاوب، سرعة، وتجربة استخدام نضيفة." data-en="From a fast landing page to a full web app. Responsive design, speed, and a clean user experience.">من صفحة هبوط سريعة لتطبيق ويب كامل. تصميم متجاوب، سرعة، وتجربة استخدام نضيفة.</p>
+        <ul>
+          <li><span data-ar="صفحة هبوط" data-en="Landing page">صفحة هبوط</span><b>1,500 <small data-ar="ج.م" data-en="EGP">ج.م</small></b></li>
+          <li><span data-ar="موقع شركة حتى ٥ صفحات" data-en="Business site, up to 5 pages">موقع شركة حتى ٥ صفحات</span><b>3,500 <small data-ar="ج.م" data-en="EGP">ج.م</small></b></li>
+          <li><span data-ar="تطبيق ويب" data-en="Web app">تطبيق ويب</span><b>8,000+ <small data-ar="ج.م" data-en="EGP">ج.م</small></b></li>
+        </ul>
+      </article>
+      <article class="svc-card tilt reveal d1">
+        <div class="svc-num">02</div>
+        <h3 data-ar="بياناتك مرتبة" data-en="Your data, organized">بياناتك مرتبة</h3>
+        <p data-ar="ننضف، نرتب، ونحلل. من شيت مكركب لتقرير واضح تقدر تاخد بيه قرار." data-en="We clean, organize, and analyze. From a messy sheet to a clear report you can decide with.">ننضف، نرتب، ونحلل. من شيت مكركب لتقرير واضح تقدر تاخد بيه قرار.</p>
+        <ul>
+          <li><span data-ar="تنظيف بيانات حتى ٥٠٠٠ صف" data-en="Data cleaning, up to 5,000 rows">تنظيف بيانات حتى ٥٠٠٠ صف</span><b>300 <small data-ar="ج.م" data-en="EGP">ج.م</small></b></li>
+          <li><span data-ar="إدخال بيانات (٥٠٠ سجل)" data-en="Data entry (500 records)">إدخال بيانات (٥٠٠ سجل)</span><b>200 <small data-ar="ج.م" data-en="EGP">ج.م</small></b></li>
+          <li><span data-ar="ملف Excel / Sheets" data-en="Excel / Sheets file">ملف Excel / Sheets</span><b>300 <small data-ar="ج.م" data-en="EGP">ج.م</small></b></li>
+          <li><span data-ar="تقرير تحليل بيانات" data-en="Data analysis report">تقرير تحليل بيانات</span><b>500 <small data-ar="ج.م" data-en="EGP">ج.م</small></b></li>
+          <li><span data-ar="تنظيم بيانات شركة" data-en="Company data organization">تنظيم بيانات شركة</span><b>500 <small data-ar="ج.م" data-en="EGP">ج.م</small></b></li>
+        </ul>
+      </article>
+      <article class="svc-card tilt reveal d2">
+        <div class="svc-num">03</div>
+        <h3 data-ar="شكلك وهويتك" data-en="Your look and identity">شكلك وهويتك</h3>
+        <p data-ar="لوجو، كتالوج، عرض تقديمي، ومحتوى يخلي شكل شركتك يليق بيها." data-en="Logo, catalog, presentation, and content that make your company look the part.">لوجو، كتالوج، عرض تقديمي، ومحتوى يخلي شكل شركتك يليق بيها.</p>
+        <ul>
+          <li><span data-ar="تصميم لوجو" data-en="Logo design">تصميم لوجو</span><b>400 <small data-ar="ج.م" data-en="EGP">ج.م</small></b></li>
+          <li><span data-ar="كتالوج حتى ١٢ صفحة" data-en="Catalog, up to 12 pages">كتالوج حتى ١٢ صفحة</span><b>600 <small data-ar="ج.م" data-en="EGP">ج.م</small></b></li>
+          <li><span data-ar="بروفايل شركة" data-en="Company profile">بروفايل شركة</span><b>800 <small data-ar="ج.م" data-en="EGP">ج.م</small></b></li>
+          <li><span data-ar="عرض تقديمي حتى ١٠ شرائح" data-en="Presentation, up to 10 slides">عرض تقديمي حتى ١٠ شرائح</span><b>300 <small data-ar="ج.م" data-en="EGP">ج.م</small></b></li>
+          <li><span data-ar="باقة ١٠ بوستات سوشيال" data-en="10-post social pack">باقة ١٠ بوستات سوشيال</span><b>400 <small data-ar="ج.م" data-en="EGP">ج.م</small></b></li>
+          <li><span data-ar="سيرة ذاتية / ترجمة / بحث" data-en="CV / translation / research">سيرة ذاتية / ترجمة / بحث</span><b>100+ <small data-ar="ج.م" data-en="EGP">ج.م</small></b></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="section" id="work">
+    <p class="section-eyebrow reveal" data-ar="شغلنا" data-en="Our work">شغلنا</p>
+    <h2 class="section-title reveal" data-ar="نماذج من إنتاج مارفالك" data-en="Samples made by MARFALK">نماذج من إنتاج مارفالك</h2>
+    <p class="section-note reveal" data-ar="كل اللي تحت نماذج تجريبية من إنتاج فريق مارفالك — مش شغل عملاء. بنعرضها عشان تشوف المستوى بنفسك." data-en="Everything below is a sample project produced by the MARFALK team — not client work. We show them so you can judge the level yourself.">كل اللي تحت نماذج تجريبية من إنتاج فريق مارفالك — مش شغل عملاء. بنعرضها عشان تشوف المستوى بنفسك.</p>
+    <div class="work-grid">
+      <article class="work-card tilt reveal">
+        <div class="work-preview pv-landing" aria-hidden="true">
+          <div class="mini-browser"><i></i><i></i><i></i></div>
+          <div class="mini-hero"></div><div class="mini-lines"><span></span><span></span><span></span></div>
+          <div class="mini-btn"></div>
+        </div>
+        <div class="work-body">
+          <span class="tag" data-ar="نموذج تجريبي" data-en="Sample project">نموذج تجريبي</span>
+          <h3 data-ar="صفحة هبوط لمنتج رقمي" data-en="Landing page for a digital product">صفحة هبوط لمنتج رقمي</h3>
+          <p data-ar="صفحة سريعة بتركز على هدف واحد: تحويل الزائر لعميل." data-en="A fast page focused on one goal: turning a visitor into a customer.">صفحة سريعة بتركز على هدف واحد: تحويل الزائر لعميل.</p>
+        </div>
+      </article>
+      <article class="work-card tilt reveal d1">
+        <div class="work-preview pv-biz" aria-hidden="true">
+          <div class="mini-nav"></div>
+          <div class="mini-cols"><span></span><span></span><span></span></div>
+          <div class="mini-lines"><span></span><span></span></div>
+        </div>
+        <div class="work-body">
+          <span class="tag" data-ar="نموذج تجريبي" data-en="Sample project">نموذج تجريبي</span>
+          <h3 data-ar="موقع شركة متكامل" data-en="Full business website">موقع شركة متكامل</h3>
+          <p data-ar="خمس صفحات: الرئيسية، الخدمات، الأعمال، من نحن، وتواصل." data-en="Five pages: home, services, work, about, and contact.">خمس صفحات: الرئيسية، الخدمات، الأعمال، من نحن، وتواصل.</p>
+        </div>
+      </article>
+      <article class="work-card tilt reveal d2">
+        <div class="work-preview pv-app" aria-hidden="true">
+          <div class="mini-side"></div>
+          <div class="mini-cards"><span></span><span></span><span></span><span></span></div>
+          <div class="mini-chart"><span style="height:40%"></span><span style="height:70%"></span><span style="height:55%"></span><span style="height:90%"></span><span style="height:65%"></span></div>
+        </div>
+        <div class="work-body">
+          <span class="tag" data-ar="نموذج تجريبي" data-en="Sample project">نموذج تجريبي</span>
+          <h3 data-ar="لوحة تحكم لتطبيق ويب" data-en="Web app dashboard">لوحة تحكم لتطبيق ويب</h3>
+          <p data-ar="واجهة بيانات تفاعلية: جداول، رسوم، وفلاتر." data-en="An interactive data interface: tables, charts, and filters.">واجهة بيانات تفاعلية: جداول، رسوم، وفلاتر.</p>
+        </div>
+      </article>
+      <article class="work-card tilt reveal">
+        <div class="work-preview pv-data" aria-hidden="true">
+          <div class="mini-table messy"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="mini-arrow">→</div>
+          <div class="mini-table clean"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+        <div class="work-body">
+          <span class="tag" data-ar="نموذج تجريبي" data-en="Sample project">نموذج تجريبي</span>
+          <h3 data-ar="تنظيف بيانات: قبل وبعد" data-en="Data cleaning: before and after">تنظيف بيانات: قبل وبعد</h3>
+          <p data-ar="من جدول فيه تكرار وفراغات وأخطاء لجدول واحد مظبوط." data-en="From duplicates, gaps, and errors to one correct table.">من جدول فيه تكرار وفراغات وأخطاء لجدول واحد مظبوط.</p>
+        </div>
+      </article>
+      <article class="work-card tilt reveal d1">
+        <div class="work-preview pv-catalog" aria-hidden="true">
+          <div class="mini-page"><span class="mini-img"></span><span></span><span></span></div>
+          <div class="mini-page"><span class="mini-img"></span><span></span><span></span></div>
+        </div>
+        <div class="work-body">
+          <span class="tag" data-ar="نموذج تجريبي" data-en="Sample project">نموذج تجريبي</span>
+          <h3 data-ar="كتالوج منتجات" data-en="Product catalog">كتالوج منتجات</h3>
+          <p data-ar="تصميم صفحات كتالوج جاهز للطباعة وللإرسال PDF." data-en="Catalog page design, ready for print and PDF sharing.">تصميم صفحات كتالوج جاهز للطباعة وللإرسال PDF.</p>
+        </div>
+      </article>
+      <article class="work-card tilt reveal d2">
+        <div class="work-preview pv-logo" aria-hidden="true">
+          <img src="profile.png" alt="">
+          <div class="mini-swatches"><span></span><span></span><span></span></div>
+        </div>
+        <div class="work-body">
+          <span class="tag" data-ar="نموذج تجريبي" data-en="Sample project">نموذج تجريبي</span>
+          <h3 data-ar="هوية ولوجو" data-en="Logo and identity">هوية ولوجو</h3>
+          <p data-ar="لوجو بأكتر من اتجاه، مع الألوان والخطوط." data-en="A logo in several directions, with colors and type.">لوجو بأكتر من اتجاه، مع الألوان والخطوط.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section" id="pricing">
+    <p class="section-eyebrow reveal" data-ar="الأسعار" data-en="Pricing">الأسعار</p>
+    <h2 class="section-title reveal" data-ar="أسعار تبدأ من…" data-en="Starting points">أسعار تبدأ من…</h2>
+    <p class="section-note reveal" data-ar="الأسعار تقريبية وتقديرية. السعر النهائي بيتحدد بعد ما نسمع تفاصيل مشروعك، والاتفاق بيتم قبل ما نبدأ أي شغل." data-en="Prices are indicative starting points. The final price is set after we hear your project details, and we agree before any work starts.">الأسعار تقريبية وتقديرية. السعر النهائي بيتحدد بعد ما نسمع تفاصيل مشروعك، والاتفاق بيتم قبل ما نبدأ أي شغل.</p>
+    <div class="price-grid">
+      <article class="price-card tilt reveal">
+        <h3 data-ar="مهام سريعة" data-en="Quick tasks">مهام سريعة</h3>
+        <div class="price"><b>150</b><span data-ar="ج.م (~$3)" data-en="EGP (~$3)">ج.م (~$3)</span></div>
+        <p data-ar="سيرة ذاتية، ترجمة، إدخال بيانات، وتنظيف ملفات." data-en="CVs, translation, data entry, and file cleanup.">سيرة ذاتية، ترجمة، إدخال بيانات، وتنظيف ملفات.</p>
+      </article>
+      <article class="price-card featured tilt reveal d1">
+        <h3 data-ar="مواقع الويب" data-en="Websites">مواقع الويب</h3>
+        <div class="price"><b>1,500</b><span data-ar="ج.م (~$27)" data-en="EGP (~$27)">ج.م (~$27)</span></div>
+        <p data-ar="صفحات هبوط ومواقع شركات، وصولًا لتطبيقات ويب كاملة من ٨٠٠٠ ج (~$146)." data-en="Landing pages and business sites, up to full web apps from EGP 8,000 (~$146).">صفحات هبوط ومواقع شركات، وصولًا لتطبيقات ويب كاملة من ٨٠٠٠ ج (~$146).</p>
+      </article>
+      <article class="price-card tilt reveal d2">
+        <h3 data-ar="هوية وتصميم" data-en="Design and identity">هوية وتصميم</h3>
+        <div class="price"><b>300</b><span data-ar="ج.م (~$6)" data-en="EGP (~$6)">ج.م (~$6)</span></div>
+        <p data-ar="عروض تقديمية، لوجوهات، كتالوجات، وبروفايل شركات." data-en="Presentations, logos, catalogs, and company profiles.">عروض تقديمية، لوجوهات، كتالوجات، وبروفايل شركات.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section" id="process">
+    <p class="section-eyebrow reveal" data-ar="إزاي بنشتغل" data-en="How we work">إزاي بنشتغل</p>
+    <h2 class="section-title reveal" data-ar="أربع خطوات وخلاص" data-en="Four steps, done">أربع خطوات وخلاص</h2>
+    <ol class="steps">
+      <li class="reveal"><b>01</b><div><h4 data-ar="قولنا محتاج إيه" data-en="Tell us what you need">قولنا محتاج إيه</h4><p data-ar="رسالة واحدة بالفكرة، حتى لو مش مرتبة." data-en="One message with the idea, even if it is rough.">رسالة واحدة بالفكرة، حتى لو مش مرتبة.</p></div></li>
+      <li class="reveal d1"><b>02</b><div><h4 data-ar="عرض سعر ومدة" data-en="Quote and timeline">عرض سعر ومدة</h4><p data-ar="نرد خلال ٤٨ ساعة بسعر واضح ومدة محددة." data-en="We reply within 48 hours with a clear price and a set timeline.">نرد خلال ٤٨ ساعة بسعر واضح ومدة محددة.</p></div></li>
+      <li class="reveal d2"><b>03</b><div><h4 data-ar="تنفيذ ومراجعة" data-en="Build and review">تنفيذ ومراجعة</h4><p data-ar="نشتغل ونبعتلك تحديثات، وتراجع قبل التسليم." data-en="We build, send you updates, and you review before delivery.">نشتغل ونبعتلك تحديثات، وتراجع قبل التسليم.</p></div></li>
+      <li class="reveal d3"><b>04</b><div><h4 data-ar="تسليم ودعم" data-en="Delivery and support">تسليم ودعم</h4><p data-ar="تستلم كل الملفات، ومعاك دعم بعد التسليم." data-en="You receive every file, with support after delivery.">تستلم كل الملفات، ومعاك دعم بعد التسليم.</p></div></li>
+    </ol>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contact">
+    <div class="contact-card reveal">
+      <img src="icon.svg" alt="" class="contact-icon">
+      <h2 data-ar="عندك مشروع؟ خلينا نتكلم" data-en="Have a project? Let's talk">عندك مشروع؟ خلينا نتكلم</h2>
+      <p data-ar="ابعتلنا فكرتك على الإيميل أو على أي منصة، وهنرد بسعر ومدة." data-en="Send us your idea by email or on any platform, and we will reply with a price and a timeline.">ابعتلنا فكرتك على الإيميل أو على أي منصة، وهنرد بسعر ومدة.</p>
+      <a class="btn btn-big" href="mailto:marfalkhq@gmail.com">marfalkhq@gmail.com</a>
+      <div class="socials">
+        <a href="https://instagram.com/marfalkhq" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://tiktok.com/@marfalkhq" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://x.com/marfalkhq" target="_blank" rel="noopener">X</a>
+        <a href="https://youtube.com/@marfalkhq" target="_blank" rel="noopener">YouTube</a>
+      </div>
+      <span class="handle" dir="ltr">@marfalkhq</span>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="brand-word small">MARFALK <small data-ar="مارفالك" data-en="مارفالك">مارفالك</small></span>
+    <span data-ar="استوديو رقمي — مواقع، بيانات، وتصميم" data-en="A digital studio — web, data, and design">استوديو رقمي — مواقع، بيانات، وتصميم</span>
+    <span>© 2026</span>
+  </div>
+</footer>
+
+<script src="three.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
