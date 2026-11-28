@@ -1,0 +1,283 @@
+{
+  "brand": {
+    "ar": "تيّار",
+    "en": "Tayyar"
+  },
+  "note": {
+    "ar": "بيانات مختلقة لغرض العرض",
+    "en": "Invented data for demo purposes"
+  },
+  "zones": [
+    {
+      "id": "nasr",
+      "ar": "مدينة نصر",
+      "en": "Nasr City"
+    },
+    {
+      "id": "maadi",
+      "ar": "المعادي",
+      "en": "Maadi"
+    },
+    {
+      "id": "zamalek",
+      "ar": "الزمالك",
+      "en": "Zamalek"
+    },
+    {
+      "id": "downtown",
+      "ar": "وسط البلد",
+      "en": "Downtown"
+    },
+    {
+      "id": "heliopolis",
+      "ar": "مصر الجديدة",
+      "en": "Heliopolis"
+    },
+    {
+      "id": "zayed",
+      "ar": "الشيخ زايد",
+      "en": "Sheikh Zayed"
+    },
+    {
+      "id": "october",
+      "ar": "6 أكتوبر",
+      "en": "6th of October"
+    },
+    {
+      "id": "tagamoa",
+      "ar": "التجمع الخامس",
+      "en": "New Cairo"
+    },
+    {
+      "id": "helwan",
+      "ar": "حلوان",
+      "en": "Helwan"
+    },
+    {
+      "id": "shubra",
+      "ar": "شبرا",
+      "en": "Shubra"
+    },
+    {
+      "id": "abbasia",
+      "ar": "العباسية",
+      "en": "Abbasia"
+    },
+    {
+      "id": "faisal",
+      "ar": "فيصل",
+      "en": "Faisal"
+    }
+  ],
+  "matrix": {
+    "nasr": {
+      "nasr": 2.0,
+      "maadi": 16.2,
+      "zamalek": 16.2,
+      "downtown": 12.6,
+      "heliopolis": 10.2,
+      "zayed": 26.3,
+      "october": 25.6,
+      "tagamoa": 12.1,
+      "helwan": 23.2,
+      "shubra": 16.6,
+      "abbasia": 7.5,
+      "faisal": 19.3
+    },
+    "maadi": {
+      "nasr": 16.2,
+      "maadi": 2.0,
+      "zamalek": 21.7,
+      "downtown": 17.3,
+      "heliopolis": 23.2,
+      "zayed": 30.2,
+      "october": 24.5,
+      "tagamoa": 14.5,
+      "helwan": 10.2,
+      "shubra": 26.3,
+      "abbasia": 19.0,
+      "faisal": 19.0
+    },
+    "zamalek": {
+      "nasr": 16.2,
+      "maadi": 21.7,
+      "zamalek": 2.0,
+      "downtown": 7.5,
+      "heliopolis": 19.3,
+      "zayed": 13.1,
+      "october": 14.5,
+      "tagamoa": 24.5,
+      "helwan": 26.3,
+      "shubra": 10.2,
+      "abbasia": 12.6,
+      "faisal": 10.2
+    },
+    "downtown": {
+      "nasr": 12.6,
+      "maadi": 17.3,
+      "zamalek": 7.5,
+      "downtown": 2.0,
+      "heliopolis": 17.3,
+      "zayed": 17.3,
+      "october": 16.2,
+      "tagamoa": 20.2,
+      "helwan": 22.5,
+      "shubra": 12.6,
+      "abbasia": 10.2,
+      "faisal": 10.2
+    },
+    "heliopolis": {
+      "nasr": 10.2,
+      "maadi": 23.2,
+      "zamalek": 19.3,
+      "downtown": 17.3,
+      "heliopolis": 2.0,
+      "zayed": 28.6,
+      "october": 30.3,
+      "tagamoa": 16.2,
+      "helwan": 30.3,
+      "shubra": 16.2,
+      "abbasia": 10.2,
+      "faisal": 24.5
+    },
+    "zayed": {
+      "nasr": 26.3,
+      "maadi": 30.2,
+      "zamalek": 13.1,
+      "downtown": 17.3,
+      "heliopolis": 28.6,
+      "zayed": 2.0,
+      "october": 12.6,
+      "tagamoa": 34.5,
+      "helwan": 33.2,
+      "shubra": 16.2,
+      "abbasia": 22.5,
+      "faisal": 14.5
+    },
+    "october": {
+      "nasr": 25.6,
+      "maadi": 24.5,
+      "zamalek": 14.5,
+      "downtown": 16.2,
+      "heliopolis": 30.3,
+      "zayed": 12.6,
+      "october": 2.0,
+      "tagamoa": 32.0,
+      "helwan": 25.6,
+      "shubra": 21.1,
+      "abbasia": 23.2,
+      "faisal": 9.4
+    },
+    "tagamoa": {
+      "nasr": 12.1,
+      "maadi": 14.5,
+      "zamalek": 24.5,
+      "downtown": 20.2,
+      "heliopolis": 16.2,
+      "zayed": 34.5,
+      "october": 32.0,
+      "tagamoa": 2.0,
+      "helwan": 21.1,
+      "shubra": 25.6,
+      "abbasia": 16.6,
+      "faisal": 25.6
+    },
+    "helwan": {
+      "nasr": 23.2,
+      "maadi": 10.2,
+      "zamalek": 26.3,
+      "downtown": 22.5,
+      "heliopolis": 30.3,
+      "zayed": 33.2,
+      "october": 25.6,
+      "tagamoa": 21.1,
+      "helwan": 2.0,
+      "shubra": 32.0,
+      "abbasia": 25.6,
+      "faisal": 21.7
+    },
+    "shubra": {
+      "nasr": 16.6,
+      "maadi": 26.3,
+      "zamalek": 10.2,
+      "downtown": 12.6,
+      "heliopolis": 16.2,
+      "zayed": 16.2,
+      "october": 21.1,
+      "tagamoa": 25.6,
+      "helwan": 32.0,
+      "shubra": 2.0,
+      "abbasia": 12.1,
+      "faisal": 17.3
+    },
+    "abbasia": {
+      "nasr": 7.5,
+      "maadi": 19.0,
+      "zamalek": 12.6,
+      "downtown": 10.2,
+      "heliopolis": 10.2,
+      "zayed": 22.5,
+      "october": 23.2,
+      "tagamoa": 16.6,
+      "helwan": 25.6,
+      "shubra": 12.1,
+      "abbasia": 2.0,
+      "faisal": 17.3
+    },
+    "faisal": {
+      "nasr": 19.3,
+      "maadi": 19.0,
+      "zamalek": 10.2,
+      "downtown": 10.2,
+      "heliopolis": 24.5,
+      "zayed": 14.5,
+      "october": 9.4,
+      "tagamoa": 25.6,
+      "helwan": 21.7,
+      "shubra": 17.3,
+      "abbasia": 17.3,
+      "faisal": 2.0
+    }
+  },
+  "vehicles": {
+    "bike": {
+      "ar": "موتوسيكل",
+      "en": "Motorbike",
+      "base": 25,
+      "per_km": 4.0,
+      "included_kg": 2,
+      "max_kg": 8,
+      "extra_kg": 3,
+      "speed": 22
+    },
+    "car": {
+      "ar": "سيارة",
+      "en": "Car",
+      "base": 40,
+      "per_km": 6.0,
+      "included_kg": 10,
+      "max_kg": 60,
+      "extra_kg": 2,
+      "speed": 28
+    },
+    "van": {
+      "ar": "فان",
+      "en": "Van",
+      "base": 70,
+      "per_km": 9.0,
+      "included_kg": 100,
+      "max_kg": 400,
+      "extra_kg": 1,
+      "speed": 24
+    }
+  },
+  "extra_stop_fee": 15,
+  "max_extra_stops": 3,
+  "express_pct": 45,
+  "fragile_fee": 20,
+  "cod_pct": 2,
+  "cod_min": 5,
+  "prep_minutes": 15,
+  "per_stop_minutes": 10,
+  "round_to": 5
+}
