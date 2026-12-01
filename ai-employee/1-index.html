@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>موظف مبيعات AI | عرض تجريبي - مارفالك</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Tahoma,"Segoe UI",system-ui,sans-serif;background:#0b141a;color:#e9edef;display:flex;flex-direction:column}
+.demo{background:#7a4b00;color:#ffe9b8;font-size:12.5px;text-align:center;padding:6px 10px;line-height:1.5}
+.wrap{flex:1;display:flex;min-height:0;max-width:1100px;width:100%;margin:0 auto}
+.chat{flex:1;display:flex;flex-direction:column;min-width:0;background:#0b141a}
+.head{background:#202c33;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.av{width:40px;height:40px;border-radius:50%;background:#00a884;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff}
+.head b{display:block;font-size:15px}.head small{color:#8696a0;font-size:12px}
+.head .reset{margin-inline-start:auto;background:none;border:1px solid #2a3942;color:#8696a0;border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer}
+#msgs{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:6px;background:#0b141a;background-image:radial-gradient(#111b21 1px,transparent 1px);background-size:18px 18px}
+.m{max-width:82%;padding:7px 10px 5px;border-radius:10px;font-size:14.5px;line-height:1.65;white-space:pre-wrap;word-wrap:break-word}
+.m.bot{background:#202c33;align-self:flex-start;border-top-right-radius:2px}
+.m.me{background:#005c4b;align-self:flex-end;border-top-left-radius:2px}
+.m .t{display:block;font-size:10.5px;color:#8696a0;text-align:left;margin-top:2px}
+.m.sys{align-self:center;background:#182229;color:#8696a0;font-size:12px;max-width:92%;text-align:center}
+.card{background:#111b21;border:1px solid #2a3942;border-radius:10px;padding:9px 10px;margin-top:7px;white-space:normal}
+.card h4{font-size:14px;margin-bottom:2px}
+.card .pr{color:#53bdeb;font-weight:700}
+.card p{font-size:12.5px;color:#aebac1;line-height:1.5}
+.btn{display:inline-block;margin-top:6px;margin-inline-end:5px;background:#182229;border:1px solid #00a884;color:#00d9a6;border-radius:8px;padding:5px 10px;font-size:12.5px;cursor:pointer}
+.btn:active{background:#00a884;color:#fff}
+.stock0{color:#f2a33a;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}
+td,th{padding:4px 3px;border-bottom:1px solid #2a3942;text-align:right}
+th{color:#8696a0;font-weight:400;font-size:12px}
+.tot td{font-weight:700;border-bottom:none;color:#53bdeb}
+.handoff{border-color:#f2a33a;background:#241c0e}
+.handoff h4{color:#f2a33a}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:7px 10px 2px;background:#0b141a}
+.chip{flex:none;background:#182229;border:1px solid #2a3942;color:#d1d7db;border-radius:16px;padding:6px 12px;font-size:13px;cursor:pointer}
+.inp{display:flex;gap:8px;padding:8px 10px;background:#202c33}
+.inp input{flex:1;background:#2a3942;border:none;color:#e9edef;border-radius:20px;padding:10px 14px;font-size:15px;outline:none;font-family:inherit}
+.inp button{background:#00a884;border:none;color:#fff;border-radius:50%;width:42px;height:42px;font-size:18px;cursor:pointer}
+.typing{align-self:flex-start;background:#202c33;border-radius:10px;padding:8px 12px;color:#8696a0;font-size:13px}
+.side{width:340px;background:#111b21;border-inline-start:1px solid #202c33;padding:14px;overflow-y:auto;font-size:13px}
+.side h3{font-size:14px;margin-bottom:8px;color:#00d9a6}
+.side h5{font-size:12.5px;margin:12px 0 4px;color:#8696a0;font-weight:400}
+.dec{background:#182229;border-radius:8px;padding:8px;line-height:1.7}
+.dec b{color:#53bdeb}
+.side ul{list-style:none}.side li{padding:3px 0;border-bottom:1px solid #1d2a31;color:#aebac1}
+.rules{color:#aebac1;line-height:1.8}
+@media(max-width:820px){.side{display:none}}
+</style>
+</head>
+<body>
+<div class="demo">⚠️ نسخة تجريبية للعرض فقط · «متجر النور» نشاط خيالي وكل المنتجات والأسعار وبيانات المتجر مختلقة · مفيش واتساب حقيقي ولا عملاء حقيقيين ولا دفع</div>
+<div class="wrap">
+ <div class="chat">
+  <div class="head"><div class="av">ن</div><div><b>متجر النور (تجريبي)</b><small>موظف مبيعات AI · بيرد فوراً</small></div><button class="reset" onclick="resetChat()">محادثة جديدة</button></div>
+  <div id="msgs"></div>
+  <div class="chips" id="chips"></div>
+  <form class="inp" onsubmit="return send(event)"><input id="in" placeholder="اكتب رسالتك..." autocomplete="off"><button type="submit" aria-label="إرسال">➤</button></form>
+ </div>
+ <aside class="side" id="side"></aside>
+</div>
+<script>
+/* ===== بيانات المتجر الخيالي: الموظف بيرد منها بس ===== */
+const BIZ={name:"متجر النور (تجريبي)",
+ products:[
+ {id:"P1",name:"سماعة بلوتوث «صدى برو»",price:850,stock:14,desc:"سماعة أذن لاسلكية، بطارية 24 ساعة مع العلبة، عزل ضوضاء بسيط.",strong:["صدي","ايربودز","ايرفون","ايربود"],weak:["سماعه","سماعات","بلوتوث","لاسلكي","وايرليس"]},
+ {id:"P2",name:"سماعة رأس «ستوديو»",price:1400,stock:5,desc:"سماعة رأس فوق الأذن، صوت باس قوي، بطارية 40 ساعة.",strong:["ستوديو","هيدفون","هيد فون","راس"],weak:["سماعه","سماعات","بلوتوث","لاسلكي"]},
+ {id:"P3",name:"شاحن سريع 33 وات «فلاش»",price:320,stock:30,desc:"شاحن حيطة بمخرج USB-C، شحن سريع، ضمان 3 شهور.",strong:["فلاش","شاحن","شاحنات","راس شحن"],weak:["شحن","سريع","وات"]},
+ {id:"P4",name:"كابل USB-C طول 1 متر",price:120,stock:60,desc:"كابل قوي مضفر، يدعم الشحن السريع ونقل البيانات.",strong:["كابل","كيبل","سلك","وصله"],weak:["usb","تايب سي","تايبسي","type"]},
+ {id:"P5",name:"باور بانك 10000 «بطارية+»",price:650,stock:9,desc:"بطارية متنقلة 10000 مللي أمبير، مخرجين USB.",strong:["باور بانك","باوربانك","بطاريه متنقله","بطاريه+","بطاريه"],weak:["power","شحن"]},
+ {id:"P6",name:"جراب حماية «درع»",price:180,stock:22,desc:"جراب سيليكون مقاوم للصدمات، متاح لأغلب موديلات الموبايلات الشائعة.",strong:["جراب","كفر","كفر موبايل","حمايه","غطاء"],weak:["موبايل"]},
+ {id:"P7",name:"حامل موبايل للعربية",price:150,stock:18,desc:"حامل بتثبيت على فتحة التكييف، يلف 360 درجة.",strong:["حامل","استاند","ستاند","حاجه للعربيه","للعربيه","عربيه"],weak:["موبايل"]},
+ {id:"P8",name:"سبيكر محمول «نغم»",price:1100,stock:0,desc:"سبيكر بلوتوث مقاوم للرش، بطارية 12 ساعة.",strong:["نغم","سبيكر","مكبر","سماعه خارجيه"],weak:["صوت","بلوتوث"]}
+ ],
+ faq:[
+ {id:"hours",q:"مواعيد العمل",keys:["مواعيد","ساعات العمل","بتفتحوا","بتقفلوا","فاتحين","بتشتغلوا","امتي بتفتح","وقت العمل","مفتوح"],a:"بنستقبل الطلبات على الشات 24 ساعة. الفرع والتسليم من 10 الصبح لـ 10 بالليل، من السبت للخميس، والجمعة إجازة."},
+ {id:"ship",q:"الشحن والتوصيل",keys:["شحن","توصيل","توصلوا","التوصيل","ديلفري","بتوصل","هتوصل","يوصل","مصاريف","محافظه","محافظات","اسكندريه","الجيزه","القاهره"],a:"التوصيل داخل القاهرة والجيزة: 50 جنيه، ويوصل في 1 إلى 2 يوم عمل.\nباقي المحافظات: 80 جنيه، ويوصل في 2 إلى 4 أيام عمل."},
+ {id:"pay",q:"طرق الدفع",keys:["ادفع","دفع","فيزا","كاش","فودافون","انستا","تقسيط","كارت","الدفع","اقساط"],a:"المتاح عندنا: الدفع كاش عند الاستلام، أو فودافون كاش قبل الشحن. التقسيط مش متاح حالياً."},
+ {id:"ret",q:"الاسترجاع والاستبدال",keys:["استرجاع","ارجع","ترجيع","استبدال","ابدل","استرد","مرتجع","ارجعه","يرجع"],a:"الاسترجاع أو الاستبدال خلال 14 يوم من الاستلام، بشرط يكون المنتج بحالته وفي علبته الأصلية."},
+ {id:"war",q:"الضمان",keys:["ضمان","كفاله","عطل","بايظ","خربان","صيانه","ضامن"],a:"الأجهزة (سماعات، باور بانك، سبيكر) عليها ضمان سنة. الإكسسوارات (شاحن، كابل، جراب، حامل) ضمانها 3 شهور."},
+ {id:"addr",q:"العنوان",keys:["عنوان","فين المحل","فين مكانكم","فرعكم","استلم من","اجي","فرع","مكانكم"],a:"عنوان تجريبي: شارع افتراضي، القاهرة (بيانات خيالية للعرض). الاستلام من الفرع متاح بعد تأكيد الطلب."}
+ ],
+ discountWords:["خصم","تخفيض","اخر سعر","آخر سعر","فصال","افصل","كوبون","كود","عرض خاص","تنزل","نزل السعر","انزل","اقل سعر","ارخص من كده","هديه","مجانا","ببلاش","عمل خصم","تخفيضات","اوكازيون","جمله","بالجمله"],
+ humanWords:["موظف","بشري","بشر","مدير","صاحب المحل","كلم حد","حد يكلمني","مسؤول","شكوي","شكويه","مشكله","زعلان","متضايق","اتاخر","اتأخر","متاخر","طلبي","اوردر","رقم الطلب","تتبع"]
+};
+const ADD=["ضيف","اضيف","هاخد","هاخد","اشتري","اشتريه","عايز اشتري","عاوز اشتري","خدها","خديها","اطلب","هطلب","اضافه","احجز","محتاج"];
+const QUOTE=["عرض سعر","اسعر","سعرلي","سعرلى","فاتوره","اجمالي","الاجمالي","اجمالى","حسابي","كام الحساب","اكد","تاكيد","اقفل","خلاص","كمل","اطلب الان","احسب"];
+const GREET=["مرحبا","اهلا","السلام","هاي","صباح","مساء","ازيك","هلا","سلام","هاللو","هالو"];
+const THANKS=["شكرا","تسلم","متشكر","ميرسي","يعطيك","مشكور"];
+const WORDNUM={"واحد":1,"واحده":1,"اتنين":2,"اثنين":2,"تنتين":2,"تلاته":3,"ثلاثه":3,"اربعه":4,"اربع":4,"خمسه":5,"خمس":5,"عشره":10};
+
+/* ===== تطبيع النص العربي ===== */
+function norm(s){
+ s=String(s).toLowerCase();
+ s=s.replace(/[\u064B-\u065F\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي");
+ s=s.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+ s=s.replace(/[؟?!.,،؛:"'()]/g," ").replace(/\s+/g," ").trim();
+ return s;
+}
+const has=(t,list)=>list.some(w=>t.includes(norm(w)));
+const money=n=>n.toLocaleString("en-US")+" جنيه";
+const L=a=>a.map(norm);
+
+/* ===== حالة المحادثة ===== */
+let S;
+function fresh(){S={cart:[],last:null,candidates:[],handoffs:0,quoteNo:null,log:null}}
+
+/* ===== محرك الفهم ===== */
+function scoreProducts(t){
+ return BIZ.products.map(p=>{
+  let sc=0,hit=[];
+  L(p.strong).forEach((k,i)=>{if(t.includes(k)){sc+=3;hit.push(p.strong[i])}});
+  L(p.weak).forEach((k,i)=>{if(t.includes(k)){sc+=1;hit.push(p.weak[i])}});
+  return {p,sc,hit};
+ }).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc);
+}
+function getBudget(t){
+ let m=t.match(/(?:تحت|اقل من|لحد|في حدود|ميزانيتي|ميزانيه|حدود|max|الي)\s*(\d{2,5})/);
+ if(m)return +m[1];
+ m=t.match(/(\d{2,5})\s*(?:جنيه|ج|جم)\b/);
+ return m?+m[1]:null;
+}
+function getQty(t){
+ let m=t.match(/(?:^|\s)(\d{1,2})\s*(?:حته|قطعه|وحده|حاجه|سماعه|شاحن|كابل|جراب|x|ع)/);
+ if(m)return +m[1];
+ for(const w in WORDNUM){if(new RegExp("(^|\\s)"+norm(w)+"(\\s|$)").test(t))return WORDNUM[w]}
+ m=t.match(/(?:^|\s)(\d{1,2})(?:\s|$)/);
+ if(m&&+m[1]>0&&+m[1]<=20)return +m[1];
+ return 1;
+}
+function faqMatch(t){
+ let best=null,bs=0;
+ BIZ.faq.forEach(f=>{let sc=0;L(f.keys).forEach(k=>{if(t.includes(k))sc+=k.includes(" ")?2:1});if(sc>bs){bs=sc;best=f}});
+ return bs>0?{f:best,sc:bs}:null;
+}
+
+/* ===== بناء الردود ===== */
+function card(p){
+ const stock=p.stock>0?"":`<div class="stock0">⛔ غير متوفر حالياً</div>`;
+ const act=p.stock>0?`<span class="btn" onclick="quick('ضيف ${p.name.replace(/[«»]/g,"")} لعرض السعر')">أضف لعرض السعر</span>`:`<span class="btn" onclick="quick('عايز موظف يكلمني عن ${p.name.replace(/[«»]/g,"")}')">كلموني لما يتوفر</span>`;
+ return `<div class="card"><h4>${p.name}</h4><span class="pr">${money(p.price)}</span><p>${p.desc}</p>${stock}${act}</div>`;
+}
+function quoteCard(){
+ const rows=S.cart.map(i=>`<tr><td>${i.p.name}</td><td>${i.q}</td><td>${money(i.p.price*i.q)}</td></tr>`).join("");
+ const sum=S.cart.reduce((a,i)=>a+i.p.price*i.q,0);
+ return `<div class="card"><h4>📄 عرض سعر مبدئي ${S.quoteNo}</h4><table><tr><th>المنتج</th><th>العدد</th><th>السعر</th></tr>${rows}<tr class="tot"><td colspan="2">إجمالي المنتجات</td><td>${money(sum)}</td></tr></table><p>الأسعار دي من قائمة المتجر. مصاريف الشحن بتتحسب حسب المحافظة (50 أو 80 جنيه) وبتتأكد مع الطلب. العرض مبدئي لحد ما موظف المبيعات يأكده معاك.</p><span class="btn" onclick="quick('اكد الطلب')">اطلب موظف يأكد</span><span class="btn" onclick="quick('شيل كل حاجة')">فضي العرض</span></div>`;
+}
+function handoffCard(reason){
+ S.handoffs++;
+ const id="H-"+(1000+S.handoffs*7);
+ const items=S.cart.length?` · عرض السعر فيه ${S.cart.length} منتج`:"";
+ return `<div class="card handoff"><h4>🤝 تم التحويل لموظف بشري</h4><p>رقم الطلب: ${id}<br>السبب: ${reason}${items}<br>هيتواصل معاك فريق المبيعات (في العرض ده التحويل شكلي فقط ولا يتم إرسال أي رسالة حقيقية).</p></div>`;
+}
+function setLog(intent,conf,source,action){S.log={intent,conf,source,action}}
+
+function reply(raw){
+ const t=norm(raw);
+ const out={html:"",chips:[]};
+ const chipsDefault=["إيه المنتجات المتاحة؟","عايز سماعة تحت 1000 جنيه","التوصيل بكام؟","عايز عرض سعر"];
+
+ // 1) خصم / تفاوض: ممنوع الوعد بحاجة مش في البيانات
+ if(has(t,BIZ.discountWords)){
+  setLog("طلب خصم / تفاوض",0.95,"سياسة: لا وعود بخصومات","تحويل لموظف");
+  out.html="أسعارنا هي اللي قدامك في القائمة، ومقدرش أوعدك بخصم أو سعر تاني من عندي لأن ده مش متاح في بياناتي. هحولك لزميل من فريق المبيعات يراجع طلبك.";
+  out.html+=handoffCard("طلب خصم أو تفاوض على السعر");
+  out.chips=["كمل الطلب بالسعر الحالي","فاضل عندي سؤال"];
+  return out;
+ }
+ // 2) طلب موظف بشري / شكوى
+ if(has(t,BIZ.humanWords)){
+  setLog("طلب موظف / شكوى / متابعة طلب",0.9,"خارج بياناتي (لا أملك بيانات الطلبات)","تحويل لموظف");
+  out.html="حاضر، الموضوع ده محتاج موظف بشري معاه صلاحيات ومعلومات عن الطلبات. هحوله له دلوقتي.";
+  out.html+=handoffCard("طلب العميل التحدث مع موظف أو مشكلة/متابعة طلب");
+  out.chips=chipsDefault;return out;
+ }
+ // 3) تفريغ العرض
+ if(/(شيل|امسح|فضي|الغي|الغاء)/.test(t)&&/(كل|الكل|عرض|حاجه|السله)/.test(t)){
+  S.cart=[];S.quoteNo=null;
+  setLog("تفريغ عرض السعر",0.9,"حالة المحادثة","مسح العرض");
+  out.html="تمام، فضيت عرض السعر. تحب أرشحلك حاجة؟";out.chips=chipsDefault;return out;
+ }
+ // 4) شكر/وداع
+ if(has(t,THANKS)&&t.split(" ").length<6){
+  setLog("شكر",0.95,"-","رد ودي");
+  out.html="العفو! لو احتجت أي حاجة تانية أنا هنا 🌟";out.chips=chipsDefault;return out;
+ }
+ const sc=scoreProducts(t);
+ const budget=getBudget(t);
+ const wantsAdd=has(t,ADD);
+ const wantsQuote=has(t,QUOTE);
+ const wantsList=/(المنتجات|عندكم ايه|عندكم اي|ايه المتاح|متاح عندكم|الكتالوج|قايمه|قائمه|اللي عندكم)/.test(t);
+
+ // 5) تأكيد الطلب (من غير منتج محدد): تحويل لموظف يؤكد
+ if(/(اكد|تاكيد|اقفل|كمل الطلب|كمل)/.test(t)&&!sc.length){
+  if(!S.cart.length){
+   setLog("تأكيد طلب بدون عرض",0.8,"حالة المحادثة","سؤال توضيحي");
+   out.html="لسه مفيش منتجات في عرض السعر. قولي إيه اللي محتاجه وأنا أجهزه لك.";out.chips=chipsDefault;return out;
+  }
+  setLog("تأكيد الطلب",0.9,"عرض السعر الحالي","تحويل لموظف للتأكيد");
+  out.html="تمام. تأكيد الطلب والدفع بيتم مع موظف المبيعات عشان يراجع المخزون والعنوان. هبعتله عرض السعر كامل:"+quoteCard()+handoffCard("تأكيد طلب وتجهيز بيانات الاستلام");
+  out.chips=["التوصيل بكام؟","طرق الدفع"];return out;
+ }
+ // 6) إضافة منتج
+ if(sc.length&&(wantsAdd||wantsQuote)){
+  const top=sc[0];
+  const amb=sc.length>1&&sc[1].sc===top.sc&&top.sc<3;
+  if(amb){
+   setLog("إضافة منتج (غير واضح)",0.5,"قائمة المنتجات","سؤال توضيحي");
+   out.html="عندنا أكتر من اختيار قريب من طلبك. تقصد أنهي واحد؟"+sc.slice(0,3).map(x=>card(x.p)).join("");
+   out.chips=["صدى برو","ستوديو"];return out;
+  }
+  if(top.p.stock<=0){
+   setLog("إضافة منتج غير متوفر",0.9,"المخزون: "+top.p.name+" = 0","اعتذار + تحويل");
+   out.html=`للأسف ${top.p.name} غير متوفر حالياً، ومقدرش أوعدك بميعاد توفره لأن ده مش في بياناتي. هحولك لموظف يبلغك لما ينزل.`+handoffCard("منتج غير متوفر: "+top.p.name);
+   out.chips=["رشحلي بديل","عايز سبيكر تاني"];return out;
+  }
+  const q=getQty(t);
+  if(q>top.p.stock){
+   setLog("كمية أكبر من المخزون",0.9,"المخزون: "+top.p.stock,"سؤال/تحويل");
+   out.html=`المتاح من ${top.p.name} ${top.p.stock} قطعة بس. تحب تاخد الكمية المتاحة، أو أحولك لموظف يشوف لك حل؟`;
+   out.chips=[`هاخد ${top.p.stock}`,"كلموني موظف"];return out;
+  }
+  const ex=S.cart.find(i=>i.p.id===top.p.id);
+  if(ex)ex.q+=q;else S.cart.push({p:top.p,q});
+  S.last=top.p;
+  if(!S.quoteNo)S.quoteNo="Q-"+(2000+Math.floor(Math.random()*900));
+  setLog("إضافة منتج لعرض السعر",0.92,"قائمة المنتجات: "+top.p.id+" · "+money(top.p.price),"تحديث العرض");
+  out.html=`تمام، ضفت ${q>1?q+" × ":""}${top.p.name} (${money(top.p.price)}).`+quoteCard();
+  out.chips=["ضيف كابل","التوصيل بكام؟","اكد الطلب"];return out;
+ }
+ // 7) طلب عرض سعر
+ if(wantsQuote&&!sc.length){
+  if(S.cart.length){
+   setLog("طلب عرض سعر",0.93,"عرض السعر الحالي","عرض البنود");
+   out.html="دي حالة عرض السعر الحالي:"+quoteCard();out.chips=["اكد الطلب","التوصيل بكام؟"];return out;
+  }
+  if(S.last&&S.last.stock>0){
+   S.cart.push({p:S.last,q:1});S.quoteNo="Q-"+(2000+Math.floor(Math.random()*900));
+   setLog("طلب عرض سعر لآخر منتج",0.8,"سياق المحادثة: "+S.last.id,"إنشاء عرض");
+   out.html=`جهزت عرض سعر على ${S.last.name}:`+quoteCard();out.chips=["ضيف كابل","اكد الطلب"];return out;
+  }
+  setLog("طلب عرض سعر بدون منتجات",0.7,"-","سؤال توضيحي");
+  out.html="أكيد أجهزلك عرض سعر. قولي بس إيه المنتجات اللي محتاجها وكميتها؟";out.chips=chipsDefault;return out;
+ }
+ // 8) أسئلة شائعة (قبل البحث، إلا لو في منتج واضح)
+ const fq=faqMatch(t);
+ if(fq&&(!sc.length||fq.sc>=2)){
+  setLog("سؤال شائع: "+fq.f.q,fq.sc>=2?0.9:0.78,"الأسئلة الشائعة: "+fq.f.id,"رد من البيانات");
+  out.html=fq.f.a;out.chips=chipsDefault;return out;
+ }
+ // 9) بحث / ترشيح
+ if(sc.length||wantsList||budget){
+  let pool=sc.length?sc.map(x=>x.p):BIZ.products.slice();
+  if(wantsList&&!sc.length)pool=BIZ.products.slice();
+  let filtered=budget?pool.filter(p=>p.price<=budget):pool;
+  if(budget&&!filtered.length){
+   const cheapest=pool.slice().sort((a,b)=>a.price-b.price)[0];
+   setLog("بحث بميزانية",0.8,"قائمة المنتجات","لا يوجد مطابق");
+   out.html=`مفيش عندنا حاجة في الفئة دي بأقل من ${money(budget)}. أقل سعر متاح: ${cheapest.name} بـ ${money(cheapest.price)}.`+card(cheapest);
+   out.chips=chipsDefault;return out;
+  }
+  if(!sc.length&&budget&&!wantsList){
+   filtered=filtered.sort((a,b)=>b.price-a.price);
+  }
+  const avail=filtered.filter(p=>p.stock>0);
+  const show=(avail.length?avail:filtered).slice(0,3);
+  S.last=show[0];S.candidates=show;
+  setLog("بحث / ترشيح منتج"+(budget?" بميزانية "+budget:""),sc.length?0.88:0.7,"قائمة المنتجات: "+show.map(p=>p.id).join("، "),"عرض "+show.length+" ترشيحات");
+  out.html=(show.length===1?"ده أنسب اختيار ليك:":"دي أنسب الاختيارات من اللي عندنا:")+show.map(card).join("");
+  out.chips=["ضيف الأول لعرض السعر","التوصيل بكام؟","الضمان إيه؟"];
+  return out;
+ }
+ // 10) متابعة قصيرة على آخر منتج
+ if(S.last&&/(ده|دي|دا|الاول|الأول|هاخده|هاخدها|تمام|اوكي|ok|موافق)/.test(t)&&t.split(" ").length<6){
+  const p=/(الاول|الاول)/.test(t)&&S.candidates[0]?S.candidates[0]:S.last;
+  if(p.stock>0){
+   const ex=S.cart.find(i=>i.p.id===p.id);if(!ex)S.cart.push({p,q:1});
+   if(!S.quoteNo)S.quoteNo="Q-"+(2000+Math.floor(Math.random()*900));
+   setLog("تأكيد اختيار المنتج",0.8,"سياق المحادثة: "+p.id,"إضافة لعرض السعر");
+   out.html=`تمام، ضفت ${p.name} لعرض السعر.`+quoteCard();out.chips=["ضيف كابل","اكد الطلب"];return out;
+  }
+ }
+ // 11) ترحيب
+ if(has(t,GREET)){
+  setLog("ترحيب",0.95,"-","رد ودي");
+  out.html="أهلاً بيك في متجر النور 👋\nأنا الموظف الذكي للمتجر. أقدر أرشحلك منتج، أجاوب عن الشحن والدفع والضمان، وأجهزلك عرض سعر. تحب نبدأ بإيه؟";
+  out.chips=chipsDefault;return out;
+ }
+ // 12) مش واثق: تحويل بدل التخمين
+ setLog("غير واضح / خارج بياناتي",0.3,"لا يوجد مصدر في البيانات","تحويل لموظف");
+ out.html="مش متأكد من إجابة السؤال ده من بيانات المتجر، ومش حابب أخمن وأقولك معلومة غلط. هحولك لموظف يرد عليك.";
+ out.html+=handoffCard("سؤال خارج بيانات المتجر");
+ out.chips=chipsDefault;return out;
+}
+
+/* ===== واجهة الشات ===== */
+const $=id=>document.getElementById(id);
+function time(){return new Date().toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"})}
+function add(cls,html){const d=document.createElement("div");d.className="m "+cls;d.innerHTML=html+`<span class="t">${time()}</span>`;$("msgs").appendChild(d);$("msgs").scrollTop=1e9;return d}
+function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+function chips(list){$("chips").innerHTML=list.map(c=>`<span class="chip" onclick="quick(this.textContent)">${c}</span>`).join("")}
+function quick(txt){$("in").value=txt;send()}
+let busy=false;
+function send(e){
+ if(e)e.preventDefault();
+ const v=$("in").value.trim();if(!v||busy)return false;
+ $("in").value="";add("me",esc(v));busy=true;
+ const ty=document.createElement("div");ty.className="typing";ty.textContent="يكتب...";$("msgs").appendChild(ty);$("msgs").scrollTop=1e9;
+ setTimeout(()=>{
+  ty.remove();
+  let r;try{r=reply(v)}catch(err){setLog("خطأ",0,"-","تحويل");r={html:"حصلت مشكلة عندي، هحولك لموظف."+handoffCard("خطأ فني"),chips:[]}}
+  add("bot",r.html);chips(r.chips);side();busy=false;
+ },450);
+ return false;
+}
+function side(){
+ const l=S.log;
+ const sum=S.cart.reduce((a,i)=>a+i.p.price*i.q,0);
+ $("side").innerHTML=`<h3>🧠 شاشة المطوّر: إزاي الموظف قرر</h3>
+ <div class="dec">${l?`النية: <b>${l.intent}</b><br>الثقة: <b>${Math.round(l.conf*100)}%</b><br>المصدر: ${l.source}<br>الإجراء: <b>${l.action}</b>`:"ابدأ المحادثة وهتشوف هنا ليه الموظف رد بالشكل ده."}</div>
+ <h5>عرض السعر الحالي</h5><div class="dec">${S.cart.length?S.cart.map(i=>i.q+" × "+i.p.name).join("<br>")+"<br><b>"+money(sum)+"</b>":"فاضي"}</div>
+ <h5>قواعد الموظف</h5><div class="rules">✔ يرد من بيانات المتجر فقط<br>✔ مفيش خصومات أو أسعار من عنده<br>✔ لو مش متأكد يحول لموظف بشري<br>✔ يعتذر عن غير المتوفر بدون وعود</div>
+ <h5>بيانات المتجر (خيالية)</h5><ul>${BIZ.products.map(p=>`<li>${p.name} · ${p.price} ج · مخزون ${p.stock}</li>`).join("")}</ul>`;
+}
+function resetChat(){
+ fresh();$("msgs").innerHTML="";
+ add("sys","محادثة تجريبية. المتجر والمنتجات خيالية.");
+ add("bot","أهلاً بيك في متجر النور 👋\nأنا الموظف الذكي للمتجر (نسخة تجريبية). اسألني عن المنتجات أو الشحن أو الضمان، أو قولي إيه اللي محتاجه وأجهزلك عرض سعر.");
+ chips(["إيه المنتجات المتاحة؟","عايز سماعة تحت 1000 جنيه","التوصيل بكام؟","عايز عرض سعر"]);side();
+}
+fresh();resetChat();
+window.__reply=reply;
+</script>
+</body>
+</html>
