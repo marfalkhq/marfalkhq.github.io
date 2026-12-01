@@ -321,3 +321,7 @@ a.work-card:hover{border-color:rgba(167,139,250,.55)}
 .work-link{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:var(--cyan,#67e8f9);letter-spacing:.02em}
 .extras-card{margin-top:22px}
 .extras-card p{margin-bottom:0;color:var(--muted,#a7aec9)}
+
+.svc-card li.svc-new{align-items:flex-start;gap:14px;margin-top:6px;padding:12px;border:1px solid rgba(110,231,249,.35);border-radius:12px;background:rgba(110,231,249,.06)}
+.svc-card li.svc-new span{line-height:1.7}
+.svc-card li.svc-new b{font-family:var(--font-ar);font-size:13px;padding:3px 10px;border-radius:99px;background:rgba(110,231,249,.14)}
